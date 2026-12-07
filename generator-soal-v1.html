@@ -1,0 +1,2964 @@
+<style>
+  #kdk-gen-root {
+    font-family: "Inter", Arial, sans-serif;
+    background: #f3f7f4;
+    color: #1f2937;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  #kdk-gen-root *,
+  #kdk-gen-root *::before,
+  #kdk-gen-root *::after {
+    box-sizing: border-box;
+  }
+
+  #kdk-gen-root h1,
+  #kdk-gen-root h2,
+  #kdk-gen-root h3,
+  #kdk-gen-root h4,
+  #kdk-gen-root p {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+  }
+
+  .kg-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* Header Aplikasi */
+  .kg-header {
+    background: linear-gradient(135deg, #0a7f51 0%, #1b5e20 100%);
+    color: #ffffff !important;
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(10, 127, 81, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .kg-header h1 {
+    font-size: 22px !important;
+    font-weight: 800;
+    color: #ffffff !important;
+    margin-bottom: 4px !important;
+  }
+
+  .kg-header p {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .kg-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Kartu Section */
+  .kg-card {
+    background: #ffffff;
+    border: 1px solid #d9e6dd;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+
+  .kg-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e6efe9;
+  }
+
+  .kg-card-title {
+    font-size: 17px !important;
+    font-weight: 700;
+    color: #14532d !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Grid Form */
+  .kg-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .kg-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .kg-grid-2,
+    .kg-grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kg-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .kg-field label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #374151;
+  }
+
+  .kg-hint {
+    font-size: 11.5px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+
+  #kdk-gen-root input[type="text"],
+  #kdk-gen-root input[type="number"],
+  #kdk-gen-root input[type="password"],
+  #kdk-gen-root select,
+  #kdk-gen-root textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: "Inter", Arial, sans-serif;
+    background: #ffffff;
+    color: #111827;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  #kdk-gen-root input:focus,
+  #kdk-gen-root select:focus,
+  #kdk-gen-root textarea:focus {
+    outline: none;
+    border-color: #0a7f51;
+    box-shadow: 0 0 0 3px rgba(10, 127, 81, 0.14);
+  }
+
+  #kdk-gen-root textarea.kg-arab-input,
+  #kdk-gen-root input.kg-arab-input {
+    font-family: "Amiri", serif;
+    font-size: 21px;
+    line-height: 1.9;
+    direction: rtl;
+    text-align: right;
+  }
+
+  /* Mode Switcher */
+  .kg-mode-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .kg-mode-bar {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kg-mode-btn {
+    border: 2px solid #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #334155 !important;
+    padding: 14px 16px !important;
+    border-radius: 12px !important;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .kg-mode-btn.active {
+    border-color: #0a7f51 !important;
+    background: #ecfdf5 !important;
+    color: #065f46 !important;
+    box-shadow: 0 4px 12px rgba(10, 127, 81, 0.12);
+  }
+
+  .kg-mode-btn strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+
+  .kg-mode-btn span {
+    font-size: 12.5px;
+    color: #64748b;
+  }
+
+  .kg-mode-btn.active span {
+    color: #047857;
+  }
+
+  /* Tombol */
+  .kg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px !important;
+    border-radius: 8px !important;
+    font-size: 13.5px !important;
+    font-weight: 700;
+    cursor: pointer;
+    border: none !important;
+    transition: transform 0.1s, opacity 0.2s;
+    text-decoration: none !important;
+  }
+
+  .kg-btn:active {
+    transform: scale(0.97);
+  }
+
+  .kg-btn-primary {
+    background: #0a7f51 !important;
+    color: #ffffff !important;
+  }
+
+  .kg-btn-dark {
+    background: #1e293b !important;
+    color: #ffffff !important;
+  }
+
+  .kg-btn-blue {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
+  }
+
+  .kg-btn-amber {
+    background: #d97706 !important;
+    color: #ffffff !important;
+  }
+
+  .kg-btn-red {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+  }
+
+  .kg-btn-soft {
+    background: #e8f5e9 !important;
+    color: #166534 !important;
+    border: 1px solid #bbf7d0 !important;
+  }
+
+  .kg-btn-outline {
+    background: #ffffff !important;
+    color: #334155 !important;
+    border: 1.5px solid #cbd5e1 !important;
+  }
+
+  .kg-btn-white {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  }
+
+  .kg-btn-sm {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* Preset URL Row */
+  .kg-inline-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .kg-inline-row > *:first-child {
+    flex: 1;
+  }
+
+  /* Kartu Soal */
+  .kg-q-card {
+    background: #ffffff;
+    border: 1.5px solid #d1e3d7;
+    border-left: 5px solid #0a7f51;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    transition: box-shadow 0.2s;
+  }
+
+  .kg-q-card.kg-q-incomplete {
+    border-left-color: #f59e0b;
+  }
+
+  .kg-q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #d1e3d7;
+  }
+
+  .kg-q-badge {
+    background: #0a7f51;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  .kg-q-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .kg-opts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 720px) {
+    .kg-opts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kg-opt-box {
+    background: #f8faf9;
+    border: 1.5px solid #dce8e0;
+    border-radius: 10px;
+    padding: 10px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .kg-opt-box.is-key {
+    background: #ecfdf5;
+    border-color: #16a34a;
+  }
+
+  .kg-opt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .kg-opt-label {
+    font-weight: 800;
+    font-size: 13px;
+    color: #14532d;
+  }
+
+  .kg-key-pill {
+    padding: 4px 10px !important;
+    border-radius: 99px !important;
+    font-size: 11.5px !important;
+    font-weight: 700;
+    border: 1.5px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #64748b !important;
+    cursor: pointer;
+  }
+
+  .kg-key-pill.active {
+    background: #16a34a !important;
+    border-color: #16a34a !important;
+    color: #ffffff !important;
+  }
+
+  /* Toolbar Simbol Arab & Blok Tambahan */
+  .kg-mini-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    align-items: center;
+  }
+
+  .kg-chip-btn {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 4px 9px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .kg-chip-btn:hover {
+    background: #e2e8f0 !important;
+  }
+
+  .kg-extra-box {
+    margin-top: 10px;
+    padding: 12px;
+    background: #f5f9f5;
+    border: 1px dashed #86efac;
+    border-radius: 10px;
+  }
+
+  /* Status Bar & Sticky Action */
+  .kg-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #ecfdf5;
+    border: 1.5px solid #86efac;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #14532d;
+  }
+
+  .kg-output-area {
+    font-family: Consolas, Monaco, monospace !important;
+    font-size: 12.5px !important;
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    min-height: 260px;
+    border-radius: 10px !important;
+    padding: 14px !important;
+  }
+
+  /* Accordion Pengaturan */
+  .kg-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #14532d;
+    font-size: 14px;
+    padding: 8px 0;
+    user-select: none;
+  }
+
+  /* Modal (Bulk Import / Import HTML / Preview / PIN) */
+  .kg-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 10050;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .kg-modal-backdrop.open {
+    display: flex;
+  }
+
+  .kg-modal {
+    background: #ffffff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .kg-modal-head {
+    background: #0a7f51;
+    color: #ffffff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .kg-modal-head h3 {
+    font-size: 16px !important;
+    color: #ffffff !important;
+  }
+
+  .kg-modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .kg-modal-foot {
+    padding: 12px 20px;
+    border-top: 1px solid #e5e7eb;
+    background: #f8fafc;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Toast Notifikasi */
+  #kg-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #14532d;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    z-index: 10099;
+    display: none;
+  }
+
+  /* Preview Style Inside Modal */
+  .kg-preview-item {
+    border: 1.5px solid #a5d6a7;
+    background: #f4fbf5;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .kg-preview-item .kg-pv-bait {
+    direction: rtl;
+    text-align: center;
+    font-family: "Amiri", serif;
+    font-size: 22px;
+    line-height: 2;
+    background: #ffffff;
+    border-right: 4px solid #2e7d32;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+  }
+  .kg-preview-item .kg-pv-opt {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 6px;
+  }
+  .kg-preview-item .kg-pv-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    font-weight: 700;
+  }
+</style>
+
+<!-- KUNCI PIN ADMIN (OPSIONAL — AKTIFKAN DI SCRIPT BAGIAN PIN_ADMIN) -->
+<div id="kg-pin-overlay" class="kg-modal-backdrop" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); z-index: 10080;">
+  <div style="background:#fff; padding:26px; border-radius:16px; max-width:360px; width:100%; text-align:center; border-top:5px solid #0a7f51; box-shadow:0 12px 30px rgba(0,0,0,0.18);">
+    <div style="font-size:34px; margin-bottom:8px;">🔐</div>
+    <h3 style="margin:0 0 6px; color:#14532d; font-size:20px;">Area Khusus Guru</h3>
+    <p style="margin:0 0 16px; font-size:13px; color:#64748b;">Masukkan PIN Admin untuk membuka Generator Soal.</p>
+    <input type="password" id="kg-pin-input" placeholder="Masukkan PIN..." style="width:100%; padding:11px; border:2px solid #cbd5e1; border-radius:8px; font-size:16px; text-align:center; margin-bottom:12px;" />
+    <button class="kg-btn kg-btn-primary" style="width:100%; padding:11px !important;" onclick="kgCekPin()">BUKA GENERATOR</button>
+    <div id="kg-pin-err" style="color:#dc2626; font-size:12.5px; margin-top:8px; display:none;">PIN salah!</div>
+  </div>
+</div>
+
+<div id="landing-page">
+  <div id="kdk-gen-root">
+    <div class="kg-wrap">
+      <!-- HEADER -->
+      <div class="kg-header">
+        <div>
+          <h1>🛠️ Generator Soal Ujian Online KDK</h1>
+          <p>Isi / copy-paste soal &amp; pilihan A–D → klik Export → langsung jadi kode HTML siap tempel di <b>diniyah.my.id</b></p>
+        </div>
+        <div class="kg-header-actions">
+          <button type="button" class="kg-btn kg-btn-white" onclick="kgOpenBulkModal()">📋 Paste Banyak Soal</button>
+          <button type="button" class="kg-btn kg-btn-white" onclick="kgOpenImportHtmlModal()">📥 Import HTML Lama</button>
+          <button type="button" class="kg-btn kg-btn-white" onclick="kgExportJson()">💾 Backup JSON</button>
+          <label class="kg-btn kg-btn-white" style="margin:0;">
+            📂 Muat JSON
+            <input type="file" accept=".json" style="display:none;" onchange="kgImportJson(this)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- BAGIAN 1: PENGATURAN UJIAN -->
+      <div class="kg-card">
+        <div class="kg-card-head">
+          <h2 class="kg-card-title">1. Pengaturan Ujian &amp; Spreadsheet</h2>
+          <button type="button" class="kg-btn kg-btn-outline kg-btn-sm" onclick="kgResetAll()">🔄 Reset Semua</button>
+        </div>
+
+        <!-- PILIH MODE TEMPLATE -->
+        <div class="kg-mode-bar">
+          <button type="button" id="kg-mode-latin" class="kg-mode-btn active" onclick="kgSetMode('latin')">
+            <strong>📝 Mode Latin / Campuran Bait Arab</strong>
+            <span>Cocok untuk Fiqih, Aqidatul Awam, Sirah, Akhlak (mendukung list nomor &amp; kotak bait Arab)</span>
+          </button>
+          <button type="button" id="kg-mode-tahfidz" class="kg-mode-btn" onclick="kgSetMode('tahfidz')">
+            <strong>📖 Mode Tahfidz / Full Arab (RTL)</strong>
+            <span>Cocok untuk Sambung Ayat Al-Qur'an, Hadits, atau Nadzam dengan opsi jawaban Arab</span>
+          </button>
+        </div>
+
+        <div class="kg-grid-3" style="margin-bottom: 14px;">
+          <div class="kg-field">
+            <label>Kelas (Angka)</label>
+            <input type="text" id="cfg-kelas" value="8" placeholder="Contoh: 7 / 8 / 9" oninput="kgAutoSyncKelas()" />
+          </div>
+          <div class="kg-field">
+            <label>Nama Materi</label>
+            <input type="text" id="cfg-materi" value="FIQIH" placeholder="Contoh: FIQIH / Tahfidz Al-Qur'an Juz 30" oninput="kgSaveDraft()" />
+          </div>
+          <div class="kg-field">
+            <label>Semester &amp; Tahun Ajaran</label>
+            <input type="text" id="cfg-ta" value="Semester 1 TA 2026-2027" oninput="kgSaveDraft()" />
+          </div>
+        </div>
+
+        <div class="kg-grid-3" style="margin-bottom: 14px;">
+          <div class="kg-field">
+            <label>Username Login Siswa</label>
+            <input type="text" id="cfg-user" value="kdk8" oninput="kgSaveDraft()" />
+          </div>
+          <div class="kg-field">
+            <label>Password Login Siswa</label>
+            <input type="text" id="cfg-pass" value="1984" oninput="kgSaveDraft()" />
+          </div>
+          <div class="kg-field">
+            <label>Batas Pelanggaran Pindah App</label>
+            <input type="number" id="cfg-maks-pelanggaran" value="3" min="0" max="20" oninput="kgSaveDraft()" />
+            <span class="kg-hint">Isi 3 sesuai standar, atau 0 untuk nonaktifkan auto-submit.</span>
+          </div>
+        </div>
+
+        <!-- URL GOOGLE APPS SCRIPT + PRESET -->
+        <div class="kg-field" style="margin-bottom: 12px;">
+          <label>URL Web App Google Apps Script (Spreadsheet Tujuan)</label>
+          <div class="kg-inline-row" style="margin-bottom: 8px;">
+            <select id="cfg-url-preset" onchange="kgApplyPresetUrl(this.value)">
+              <option value="">-- Pilih Preset Spreadsheet Tersimpan --</option>
+            </select>
+            <button type="button" class="kg-btn kg-btn-soft kg-btn-sm" onclick="kgSavePresetUrl()">+ Simpan Preset</button>
+            <button type="button" class="kg-btn kg-btn-outline kg-btn-sm" onclick="kgDeletePresetUrl()">🗑️ Hapus</button>
+          </div>
+          <input type="text" id="cfg-url-script" placeholder="https://script.google.com/macros/s/....../exec" oninput="kgSaveDraft()" />
+        </div>
+
+        <!-- PENGATURAN LANJUTAN -->
+        <details class="kg-details">
+          <summary>⚙️ Pengaturan Lanjutan (Judul Header, Keterangan Slide 0, Gambar &amp; Placeholder)</summary>
+          <div class="kg-grid-2" style="margin-top: 10px;">
+            <div class="kg-field">
+              <label>Judul Login Box</label>
+              <input type="text" id="cfg-login-title" value="🔒 KELAS 8" oninput="kgSaveDraft()" />
+            </div>
+            <div class="kg-field">
+              <label>Subjudul Materi di Login Box</label>
+              <input type="text" id="cfg-login-sub" value="Materi Fiqih Kelas 8" oninput="kgSaveDraft()" />
+            </div>
+            <div class="kg-field">
+              <label>Judul Besar di Atas Soal</label>
+              <input type="text" id="cfg-section-title" value="MATERI FIQIH" oninput="kgSaveDraft()" />
+            </div>
+            <div class="kg-field">
+              <label>Judul Jenis Ujian (di Slide 0 &amp; Header)</label>
+              <input type="text" id="cfg-jenis-ujian" value="Sumatif Akhir Semester 1" oninput="kgSaveDraft()" />
+            </div>
+            <div class="kg-field">
+              <label>Nama Pelajaran (Slide 0)</label>
+              <input type="text" id="cfg-pelajaran" value="KDK" oninput="kgSaveDraft()" />
+            </div>
+            <div class="kg-field">
+              <label>Keterangan Tambahan Materi (Opsional, misal cakupan surat)</label>
+              <input type="text" id="cfg-materi-ket" value="" placeholder="Contoh: (QS. Al-Zalzalah s.d An-Naas)" oninput="kgSaveDraft()" />
+            </div>
+            <div class="kg-field">
+              <label>Judul Hero Baris 1 &amp; 2</label>
+              <input type="text" id="cfg-hero-title" value="Soal Ujian<br />Kecakapan Dasar Keagamaan (KDK)" oninput="kgSaveDraft()" />
+            </div>
+            <div class="kg-field">
+              <label>Instruksi Default (Khusus Mode Tahfidz)</label>
+              <input type="text" id="cfg-tahfidz-inst" value="Lanjutan dari ayat di bawah ini adalah.." oninput="kgSaveDraft()" />
+            </div>
+            <div class="kg-field">
+              <label>Placeholder Sekolah / Kecamatan / Kab / Kelas</label>
+              <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+                <input type="text" id="cfg-ph-sekolah" value="SMPN 1" placeholder="Sekolah" oninput="kgSaveDraft()" />
+                <input type="text" id="cfg-ph-kec" value="Magersari" placeholder="Kecamatan" oninput="kgSaveDraft()" />
+                <input type="text" id="cfg-ph-kab" value="Mojokerto" placeholder="Kab/Kota" oninput="kgSaveDraft()" />
+                <input type="text" id="cfg-ph-kelas" value="8A" placeholder="Kelas" oninput="kgSaveDraft()" />
+              </div>
+            </div>
+            <div class="kg-field">
+              <label>URL Gambar Banner Login</label>
+              <input type="text" id="cfg-img-login" value="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjQjGWRUOKKoaoadcGbhINm8406uss4AxnR4NAdWm3yblt9rsfmzqjzvs99GBOOGypeU4bXN-MiXKFeQzeSFHRcek3sltxUyRKwK-n3lz0BF_cm0C5R1Qt49blbkkBLWlIXAKqKNGCaARsz4ztq0WG_2mffyI5dyjOL76t1XSwbLublTnw9RivvVprmXoM/s1600/soal-ujian-kdk.webp" oninput="kgSaveDraft()" />
+            </div>
+            <div class="kg-field">
+              <label>URL Gambar Hero Kanan</label>
+              <input type="text" id="cfg-img-hero" value="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJveRoPEO6buTy_KjEyvIXvRg63Cj6nzevSINRfW-OVhEL5zg-yRP2cOXIdvdS56za-AZ8Nnm4yJxyPCpV5oYjC3snYomfq8Do8zmMNFrjcJVZWrqQfhlT-L0dEjF8nGym40hl2cU_Nyyipp7qQxIfHqx0YZiM14CNCbCACYMaQICQG-FirxnB_PPqXL8/s1600/logo-smpn1-post-blog.webp" oninput="kgSaveDraft()" />
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- STATUS BAR -->
+      <div class="kg-status-bar" id="kg-status-bar">
+        <span id="kg-stat-text">Total Soal: 1</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="kg-btn kg-btn-soft kg-btn-sm" onclick="kgAddQuestions(1)">+ 1 Soal</button>
+          <button type="button" class="kg-btn kg-btn-soft kg-btn-sm" onclick="kgAddQuestions(5)">+ 5 Soal</button>
+          <button type="button" class="kg-btn kg-btn-soft kg-btn-sm" onclick="kgAddQuestions(10)">+ 10 Soal</button>
+          <button type="button" class="kg-btn kg-btn-blue kg-btn-sm" onclick="kgOpenPreview()">👁️ Preview Soal</button>
+          <button type="button" class="kg-btn kg-btn-primary kg-btn-sm" onclick="kgGenerateHtml(true)">⚡ Buat Kode HTML</button>
+        </div>
+      </div>
+
+      <!-- BAGIAN 2: DAFTAR SOAL -->
+      <div class="kg-card">
+        <div class="kg-card-head">
+          <h2 class="kg-card-title">2. Daftar Soal &amp; Pilihan Jawaban</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="kg-btn kg-btn-amber kg-btn-sm" onclick="kgOpenBulkModal()">📋 Copy-Paste Banyak Soal Sekaligus</button>
+          </div>
+        </div>
+
+        <div id="kg-questions-list"></div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="kg-btn kg-btn-soft" onclick="kgAddQuestions(1)">➕ Tambah 1 Soal</button>
+          <button type="button" class="kg-btn kg-btn-soft" onclick="kgAddQuestions(5)">➕ Tambah 5 Soal</button>
+          <button type="button" class="kg-btn kg-btn-primary" style="margin-left:auto;" onclick="kgGenerateHtml(true)">⚡ Export ke Kode HTML Siap Tempel</button>
+        </div>
+      </div>
+
+      <!-- BAGIAN 3: OUTPUT KODE HTML -->
+      <div class="kg-card" id="kg-output-section">
+        <div class="kg-card-head">
+          <h2 class="kg-card-title">3. Hasil Kode HTML (Siap Tempel di Blogger)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="kg-btn kg-btn-blue" onclick="kgOpenPreview()">👁️ Pratinjau</button>
+            <button type="button" class="kg-btn kg-btn-primary" onclick="kgCopyOutput()">📋 Salin Kode HTML</button>
+            <button type="button" class="kg-btn kg-btn-dark" onclick="kgDownloadHtml()">💾 Download .html</button>
+          </div>
+        </div>
+        <div id="kg-validation-msg" style="margin-bottom:10px; display:none; padding:10px 12px; border-radius:8px; font-size:13px;"></div>
+        <textarea id="kg-output-code" class="kg-output-area" readonly placeholder="Klik tombol 'Buat Kode HTML' di atas untuk menghasilkan kode ujian siap tempel di halaman Blogger..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: BULK PASTE SOAL -->
+<div id="kg-bulk-modal" class="kg-modal-backdrop">
+  <div class="kg-modal">
+    <div class="kg-modal-head">
+      <h3>📋 Import Massal (Copy-Paste Banyak Soal Sekaligus)</h3>
+      <button type="button" class="kg-btn kg-btn-white kg-btn-sm" onclick="kgCloseModal('kg-bulk-modal')">✕</button>
+    </div>
+    <div class="kg-modal-body">
+      <p style="font-size:13px; color:#475569; margin-bottom:10px;">
+        Tempel banyak soal sekaligus dari Word, Google Docs, WhatsApp, atau Excel. Format yang didukung:
+      </p>
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:12px; font-family:monospace; margin-bottom:12px; white-space:pre-wrap; color:#334155;">1. Teks pertanyaan soal di sini...
+A. Pilihan jawaban A
+B. Pilihan jawaban B
+C. Pilihan jawaban C
+D. Pilihan jawaban D
+Kunci: B
+
+2. Perhatikan bait berikut:
+Bait: وَالْمَلَكُ الَّذِيْ بِلَا أَبٍ وَأُمْ ۝ لَا أَكْلَ لاَ شُرْبَ وَلَانَوْمَ لَهُمْ
+Lanjutan: Kesimpulan yang paling tepat adalah ....
+A. Opsi A
+B. Opsi B
+C. Opsi C
+D. Opsi D
+Kunci: B</div>
+      <p style="font-size:12px; color:#64748b; margin-bottom:8px;">
+        💡 <b>Tips Excel/Spreadsheet:</b> Anda juga bisa langsung copy-paste dari Excel dengan urutan kolom: <b>Soal [Tab] A [Tab] B [Tab] C [Tab] D [Tab] Kunci</b> (boleh pakai kolom nomor di awal).
+      </p>
+      <textarea id="kg-bulk-input" rows="11" placeholder="Tempel daftar soal di sini..."></textarea>
+      <div style="margin-top:10px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <label style="font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="kg-bulk-replace" checked /> Ganti soal yang ada (hapus centang jika ingin menambahkan di bawah soal lama)
+        </label>
+      </div>
+    </div>
+    <div class="kg-modal-foot">
+      <button type="button" class="kg-btn kg-btn-outline" onclick="kgCloseModal('kg-bulk-modal')">Batal</button>
+      <button type="button" class="kg-btn kg-btn-primary" onclick="kgProcessBulk()">✅ Proses ke Daftar Soal</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: IMPORT HTML LAMA -->
+<div id="kg-import-html-modal" class="kg-modal-backdrop">
+  <div class="kg-modal">
+    <div class="kg-modal-head">
+      <h3>📥 Import Kode HTML Soal Lama (Untuk Diedit Ulang)</h3>
+      <button type="button" class="kg-btn kg-btn-white kg-btn-sm" onclick="kgCloseModal('kg-import-html-modal')">✕</button>
+    </div>
+    <div class="kg-modal-body">
+      <p style="font-size:13px; color:#475569; margin-bottom:10px;">
+        Tempel seluruh kode HTML soal lama Anda (Fiqih atau Tahfidz). Pengaturan login, URL Spreadsheet, semua soal, dan seluruh kunci jawabannya akan otomatis dimuat ke dalam editor.
+      </p>
+      <textarea id="kg-import-html-input" rows="12" placeholder="Tempel kode HTML soal lama di sini..."></textarea>
+    </div>
+    <div class="kg-modal-foot">
+      <button type="button" class="kg-btn kg-btn-outline" onclick="kgCloseModal('kg-import-html-modal')">Batal</button>
+      <button type="button" class="kg-btn kg-btn-primary" onclick="kgProcessImportHtml()">📥 Muat ke Editor</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PREVIEW SOAL -->
+<div id="kg-preview-modal" class="kg-modal-backdrop">
+  <div class="kg-modal" style="max-width: 840px;">
+    <div class="kg-modal-head">
+      <h3>👁️ Pratinjau Tampilan Soal &amp; Kunci Jawaban</h3>
+      <button type="button" class="kg-btn kg-btn-white kg-btn-sm" onclick="kgCloseModal('kg-preview-modal')">✕</button>
+    </div>
+    <div class="kg-modal-body" id="kg-preview-body"></div>
+    <div class="kg-modal-foot">
+      <button type="button" class="kg-btn kg-btn-primary" onclick="kgCloseModal('kg-preview-modal')">Tutup Pratinjau</button>
+    </div>
+  </div>
+</div>
+
+<div id="kg-toast"></div>
+
+<script>
+(function () {
+  // === OPSIONAL: ISI PIN ADMIN AGAR HALAMAN GENERATOR TIDAK BISA DIBUKA SISWA ===
+  // Contoh: const PIN_ADMIN = "2026";  (Biarkan "" jika tidak ingin dikunci)
+  const PIN_ADMIN = "";
+
+  // Aktifkan mode full-width tema Wuzz & lindungi area generator dari skrip anti-copas blog
+  document.body.classList.add("is-landing-page");
+  const lpEl = document.getElementById("landing-page");
+  if (lpEl) {
+    lpEl.addEventListener("copy", function (e) {
+      e.stopPropagation();
+    });
+  }
+
+  const STORAGE_DRAFT_KEY = "diniyah_kdk_gen_draft_v1";
+  const STORAGE_PRESET_KEY = "diniyah_kdk_gen_url_presets_v1";
+
+  const DEFAULT_PRESETS = [
+    {
+      name: "Kelas 8 - Fiqih",
+      url: "https://script.google.com/macros/s/AKfycbzK17RDPKCoyAzqfkTYFi6LagnYi5UsG-UOXaeIXriZHRXNII2PA71L4Z6Zx1WJoF7iiA/exec"
+    },
+    {
+      name: "Kelas 8 - Tahfidz Al-Qur'an",
+      url: "https://script.google.com/macros/s/AKfycbz9zbQWUF7xI9rTUtyXPLeJaLjKMPnop9HpHvYpJY-K3vi4EFI0UUHoK_LEnMFKbiG2/exec"
+    }
+  ];
+
+  let currentMode = "latin"; // "latin" | "tahfidz"
+  let questions = [];
+
+  // Cek PIN Admin jika diaktifkan
+  if (PIN_ADMIN && sessionStorage.getItem("kg_pin_ok") !== PIN_ADMIN) {
+    document.getElementById("kg-pin-overlay").classList.add("open");
+    const pinInput = document.getElementById("kg-pin-input");
+    pinInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") window.kgCekPin();
+    });
+  }
+
+  window.kgCekPin = function () {
+    const val = document.getElementById("kg-pin-input").value.trim();
+    if (val === PIN_ADMIN) {
+      sessionStorage.setItem("kg_pin_ok", PIN_ADMIN);
+      document.getElementById("kg-pin-overlay").classList.remove("open");
+    } else {
+      document.getElementById("kg-pin-err").style.display = "block";
+    }
+  };
+
+  function createEmptyQuestion() {
+    return {
+      instruksi: document.getElementById("cfg-tahfidz-inst").value || "Lanjutan dari ayat di bawah ini adalah..",
+      soal: "",
+      listText: "",
+      baitArab: "",
+      soalLanjutan: "",
+      opsiA: "",
+      opsiB: "",
+      opsiC: "",
+      opsiD: "",
+      kunci: "A",
+      opsiArab: false,
+      showList: false,
+      showBait: false,
+      showLanjutan: false
+    };
+  }
+
+  function kgToast(msg) {
+    const t = document.getElementById("kg-toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () {
+      t.style.display = "none";
+    }, 3000);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatRichText(str) {
+    if (!str) return "";
+    const placeholders = [];
+    let safe = String(str).replace(/<(\/?)(b|strong|i|em|u|sup|sub|br\s*\/?)(\s*)>/gi, function (m) {
+      placeholders.push(m);
+      return "%%TAG" + (placeholders.length - 1) + "%%";
+    });
+    safe = safe.replace(/<span\s+dir=["'](rtl|ltr)["']\s*>/gi, function (m) {
+      placeholders.push(m);
+      return "%%TAG" + (placeholders.length - 1) + "%%";
+    });
+    safe = safe.replace(/<\/span>/gi, function (m) {
+      placeholders.push(m);
+      return "%%TAG" + (placeholders.length - 1) + "%%";
+    });
+    safe = escapeHtml(safe);
+    safe = safe.replace(/%%TAG(\d+)%%/g, function (_, idx) {
+      return placeholders[Number(idx)];
+    });
+    return safe.replace(/\r?\n/g, "<br />");
+  }
+
+  // === PRESET URL SPREADSHEET ===
+  function getPresets() {
+    try {
+      const raw = localStorage.getItem(STORAGE_PRESET_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (e) {}
+    return DEFAULT_PRESETS.slice();
+  }
+
+  function savePresets(list) {
+    try {
+      localStorage.setItem(STORAGE_PRESET_KEY, JSON.stringify(list));
+    } catch (e) {}
+    renderPresetDropdown();
+  }
+
+  function renderPresetDropdown() {
+    const sel = document.getElementById("cfg-url-preset");
+    const currentUrl = document.getElementById("cfg-url-script").value.trim();
+    const list = getPresets();
+    sel.innerHTML = '<option value="">-- Pilih Preset Spreadsheet Tersimpan --</option>';
+    list.forEach(function (item, idx) {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = item.name;
+      if (item.url === currentUrl) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  window.kgApplyPresetUrl = function (idxStr) {
+    if (idxStr === "") return;
+    const list = getPresets();
+    const item = list[Number(idxStr)];
+    if (item) {
+      document.getElementById("cfg-url-script").value = item.url;
+      kgSaveDraft();
+      kgToast("✅ URL Preset '" + item.name + "' diterapkan.");
+    }
+  };
+
+  window.kgSavePresetUrl = function () {
+    const url = document.getElementById("cfg-url-script").value.trim();
+    if (!url) {
+      alert("Isi dulu URL Web App Google Apps Script sebelum disimpan ke preset.");
+      return;
+    }
+    const defaultName = "Kelas " + document.getElementById("cfg-kelas").value.trim() + " - " + document.getElementById("cfg-materi").value.trim();
+    const name = prompt("Beri nama preset Spreadsheet ini:", defaultName);
+    if (!name || !name.trim()) return;
+    const list = getPresets();
+    const existIdx = list.findIndex(function (x) { return x.name.toLowerCase() === name.trim().toLowerCase(); });
+    if (existIdx >= 0) {
+      list[existIdx].url = url;
+    } else {
+      list.push({ name: name.trim(), url: url });
+    }
+    savePresets(list);
+    kgToast("💾 Preset '" + name.trim() + "' tersimpan!");
+  };
+
+  window.kgDeletePresetUrl = function () {
+    const sel = document.getElementById("cfg-url-preset");
+    if (sel.value === "") {
+      alert("Pilih dulu preset yang ingin dihapus.");
+      return;
+    }
+    const list = getPresets();
+    const idx = Number(sel.value);
+    if (!confirm("Hapus preset '" + list[idx].name + "'?")) return;
+    list.splice(idx, 1);
+    savePresets(list);
+    kgToast("🗑️ Preset dihapus.");
+  };
+
+  // === MODE & SINKRONISASI ===
+  window.kgSetMode = function (mode, skipAutoLabel) {
+    currentMode = mode;
+    document.getElementById("kg-mode-latin").classList.toggle("active", mode === "latin");
+    document.getElementById("kg-mode-tahfidz").classList.toggle("active", mode === "tahfidz");
+    if (!skipAutoLabel) {
+      const kls = document.getElementById("cfg-kelas").value.trim() || "8";
+      const curMateri = document.getElementById("cfg-materi").value.trim();
+      if (mode === "tahfidz" && (curMateri === "" || curMateri.toUpperCase() === "FIQIH")) {
+        document.getElementById("cfg-materi").value = "Tahfidz Al-Qur'an Juz 30";
+        document.getElementById("cfg-materi-ket").value = "(QS. Al-Zalzalah s.d An-Naas)";
+        document.getElementById("cfg-login-sub").value = "Materi Tahfidz Al-Qur'an Juz 30";
+        document.getElementById("cfg-section-title").value = "MATERI AL-QUR'AN (TAHFIDZ JUZ 30)";
+      } else if (mode === "latin" && curMateri.toLowerCase().indexOf("tahfidz") !== -1) {
+        document.getElementById("cfg-materi").value = "FIQIH";
+        document.getElementById("cfg-materi-ket").value = "";
+        document.getElementById("cfg-login-sub").value = "Materi Fiqih Kelas " + kls;
+        document.getElementById("cfg-section-title").value = "MATERI FIQIH";
+      }
+    }
+    renderQuestions();
+    kgSaveDraft();
+  };
+
+  window.kgAutoSyncKelas = function () {
+    const kls = document.getElementById("cfg-kelas").value.trim();
+    if (kls) {
+      document.getElementById("cfg-login-title").value = "🔒 KELAS " + kls;
+      document.getElementById("cfg-ph-kelas").value = kls + "A";
+      if (/^kdk\d*$/i.test(document.getElementById("cfg-user").value.trim())) {
+        document.getElementById("cfg-user").value = "kdk" + kls;
+      }
+    }
+    kgSaveDraft();
+  };
+
+  // === RENDER DAFTAR SOAL ===
+  function updateStatusBar() {
+    let incomplete = 0;
+    questions.forEach(function (q) {
+      const hasMain = currentMode === "tahfidz" ? q.baitArab.trim() : (q.soal.trim() || q.baitArab.trim());
+      if (!hasMain || !q.opsiA.trim() || !q.opsiB.trim() || !q.opsiC.trim() || !q.opsiD.trim() || !q.kunci) {
+        incomplete++;
+      }
+    });
+    const el = document.getElementById("kg-stat-text");
+    if (incomplete === 0 && questions.length > 0) {
+      el.innerHTML = "✅ Total Soal: <b>" + questions.length + "</b> — Semua soal &amp; kunci lengkap!";
+    } else {
+      el.innerHTML = "📊 Total Soal: <b>" + questions.length + "</b> &nbsp;|&nbsp; ⚠️ Belum lengkap: <b>" + incomplete + "</b>";
+    }
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("kg-questions-list");
+    container.innerHTML = "";
+
+    questions.forEach(function (q, idx) {
+      const isTahfidz = currentMode === "tahfidz";
+      const hasMain = isTahfidz ? q.baitArab.trim() : (q.soal.trim() || q.baitArab.trim());
+      const isIncomplete = !hasMain || !q.opsiA.trim() || !q.opsiB.trim() || !q.opsiC.trim() || !q.opsiD.trim() || !q.kunci;
+
+      const card = document.createElement("div");
+      card.className = "kg-q-card" + (isIncomplete ? " kg-q-incomplete" : "");
+      card.setAttribute("data-idx", idx);
+
+      // Header kartu soal
+      const head = document.createElement("div");
+      head.className = "kg-q-head";
+      head.innerHTML =
+        '<div style="display:flex; align-items:center; gap:8px;">' +
+        '<span class="kg-q-badge">Soal ' + (idx + 1) + '</span>' +
+        '<span style="font-size:12px; font-weight:700; color:#15803d;">Kunci: ' + (q.kunci || "-") + '</span>' +
+        '</div>' +
+        '<div class="kg-q-tools">' +
+        '<button type="button" class="kg-btn kg-btn-outline kg-btn-sm" title="Pindah ke atas" onclick="kgMoveQuestion(' + idx + ', -1)">⬆️</button>' +
+        '<button type="button" class="kg-btn kg-btn-outline kg-btn-sm" title="Pindah ke bawah" onclick="kgMoveQuestion(' + idx + ', 1)">⬇️</button>' +
+        '<button type="button" class="kg-btn kg-btn-outline kg-btn-sm" title="Duplikat soal" onclick="kgDuplicateQuestion(' + idx + ')">📄</button>' +
+        '<button type="button" class="kg-btn kg-btn-red kg-btn-sm" title="Hapus soal" onclick="kgDeleteQuestion(' + idx + ')">🗑️</button>' +
+        '</div>';
+      card.appendChild(head);
+
+      // Isi Soal berdasarkan Mode
+      if (isTahfidz) {
+        // MODE TAHFIDZ (FULL ARAB)
+        const fInst = document.createElement("div");
+        fInst.className = "kg-field";
+        fInst.style.marginBottom = "10px";
+        fInst.innerHTML = '<label>Instruksi Soal</label>';
+        const inpInst = document.createElement("input");
+        inpInst.type = "text";
+        inpInst.value = q.instruksi || "Lanjutan dari ayat di bawah ini adalah..";
+        inpInst.addEventListener("input", function () {
+          questions[idx].instruksi = this.value;
+          kgSaveDraft();
+        });
+        fInst.appendChild(inpInst);
+        card.appendChild(fInst);
+
+        const fAyat = document.createElement("div");
+        fAyat.className = "kg-field";
+        fAyat.innerHTML = '<label>Ayat / Teks Arab Soal</label>';
+        const taAyat = document.createElement("textarea");
+        taAyat.rows = 2;
+        taAyat.className = "kg-arab-input";
+        taAyat.id = "kg-bait-" + idx;
+        taAyat.placeholder = "Tempel potongan ayat Al-Qur'an di sini...";
+        taAyat.value = q.baitArab || "";
+        taAyat.addEventListener("input", function () {
+          questions[idx].baitArab = this.value;
+          kgSaveDraft();
+          updateStatusBar();
+        });
+        fAyat.appendChild(taAyat);
+
+        const barArab = document.createElement("div");
+        barArab.className = "kg-mini-bar";
+        barArab.innerHTML =
+          '<span style="font-size:11.5px; color:#64748b;">Sisipkan cepat:</span>' +
+          '<button type="button" class="kg-chip-btn" onclick="kgInsertText(\'kg-bait-' + idx + '\', \' ﴿١﴾ ...\', ' + idx + ', \'baitArab\')">﴿١﴾ ...</button>' +
+          '<button type="button" class="kg-chip-btn" onclick="kgInsertText(\'kg-bait-' + idx + '\', \' ۝ \', ' + idx + ', \'baitArab\')">۝</button>' +
+          '<button type="button" class="kg-chip-btn" onclick="kgInsertText(\'kg-bait-' + idx + '\', \'﷽، \', ' + idx + ', \'baitArab\')">﷽،</button>';
+        fAyat.appendChild(barArab);
+        card.appendChild(fAyat);
+      } else {
+        // MODE LATIN / CAMPURAN BAIT ARAB
+        const fSoal = document.createElement("div");
+        fSoal.className = "kg-field";
+        fSoal.innerHTML = '<label>Teks Pertanyaan Soal</label>';
+        const taSoal = document.createElement("textarea");
+        taSoal.rows = 3;
+        taSoal.id = "kg-soal-" + idx;
+        taSoal.placeholder = "Ketik atau paste teks pertanyaan di sini...";
+        taSoal.value = q.soal || "";
+        taSoal.addEventListener("input", function () {
+          questions[idx].soal = this.value;
+          kgSaveDraft();
+          updateStatusBar();
+        });
+        fSoal.appendChild(taSoal);
+
+        // Tombol tambahan opsional (List nomor / Bait Arab / Lanjutan / Teks Arab Inline)
+        const extraBar = document.createElement("div");
+        extraBar.className = "kg-mini-bar";
+        extraBar.innerHTML =
+          '<button type="button" class="kg-chip-btn" onclick="kgToggleExtra(' + idx + ', \'showList\')">' + (q.showList || q.listText ? '✓ ' : '+ ') + 'Daftar Pernyataan (1,2,3)</button>' +
+          '<button type="button" class="kg-chip-btn" onclick="kgToggleExtra(' + idx + ', \'showBait\')">' + (q.showBait || q.baitArab ? '✓ ' : '+ ') + 'Kotak Bait/Ayat Arab</button>' +
+          '<button type="button" class="kg-chip-btn" onclick="kgToggleExtra(' + idx + ', \'showLanjutan\')">' + (q.showLanjutan || q.soalLanjutan ? '✓ ' : '+ ') + 'Pertanyaan Lanjutan</button>' +
+          '<button type="button" class="kg-chip-btn" onclick="kgInsertText(\'kg-soal-' + idx + '\', \'<span dir=&quot;rtl&quot;>تكس عرب</span>\', ' + idx + ', \'soal\')">+ Arab Inline</button>' +
+          '<button type="button" class="kg-chip-btn" onclick="kgToggleOpsiArab(' + idx + ')">' + (q.opsiArab ? '✓ ' : '') + 'Opsi A–D Arab (RTL)</button>';
+        fSoal.appendChild(extraBar);
+        card.appendChild(fSoal);
+
+        // Blok Opsional: Daftar Pernyataan <ol>
+        if (q.showList || q.listText) {
+          const boxList = document.createElement("div");
+          boxList.className = "kg-extra-box";
+          boxList.innerHTML = '<label style="font-size:12px; font-weight:700; color:#166534; display:block; margin-bottom:4px;">Daftar Pernyataan Bernomor (tulis 1 pernyataan per baris, otomatis jadi 1, 2, 3...)</label>';
+          const taList = document.createElement("textarea");
+          taList.rows = 3;
+          taList.placeholder = "Beragama Islam.\nSudah balig.\nBerakal sehat.";
+          taList.value = q.listText || "";
+          taList.addEventListener("input", function () {
+            questions[idx].listText = this.value;
+            kgSaveDraft();
+          });
+          boxList.appendChild(taList);
+          card.appendChild(boxList);
+        }
+
+        // Blok Opsional: Kotak Bait Arab (.bait-arab)
+        if (q.showBait || q.baitArab) {
+          const boxBait = document.createElement("div");
+          boxBait.className = "kg-extra-box";
+          boxBait.innerHTML = '<label style="font-size:12px; font-weight:700; color:#166534; display:block; margin-bottom:4px;">Kotak Bait Nadzam / Ayat Arab (Tengah, RTL)</label>';
+          const taBait = document.createElement("textarea");
+          taBait.rows = 2;
+          taBait.className = "kg-arab-input";
+          taBait.id = "kg-bait-" + idx;
+          taBait.placeholder = "Tempel bait Arab di sini (Enter untuk baris bait ke-2)...";
+          taBait.value = q.baitArab || "";
+          taBait.addEventListener("input", function () {
+            questions[idx].baitArab = this.value;
+            kgSaveDraft();
+            updateStatusBar();
+          });
+          boxBait.appendChild(taBait);
+
+          const barBait = document.createElement("div");
+          barBait.className = "kg-mini-bar";
+          barBait.innerHTML =
+            '<button type="button" class="kg-chip-btn" onclick="kgInsertText(\'kg-bait-' + idx + '\', \' ۝ \', ' + idx + ', \'baitArab\')">Sisipkan ۝</button>' +
+            '<button type="button" class="kg-chip-btn" onclick="kgInsertText(\'kg-bait-' + idx + '\', \' ﴿١﴾ \', ' + idx + ', \'baitArab\')">Sisipkan ﴿١﴾</button>';
+          boxBait.appendChild(barBait);
+          card.appendChild(boxBait);
+        }
+
+        // Blok Opsional: Pertanyaan Lanjutan (setelah <ol> atau .bait-arab)
+        if (q.showLanjutan || q.soalLanjutan) {
+          const boxLanj = document.createElement("div");
+          boxLanj.className = "kg-extra-box";
+          boxLanj.innerHTML = '<label style="font-size:12px; font-weight:700; color:#166534; display:block; margin-bottom:4px;">Pertanyaan Lanjutan (muncul di bawah daftar / bait Arab)</label>';
+          const taLanj = document.createElement("textarea");
+          taLanj.rows = 2;
+          taLanj.id = "kg-lanj-" + idx;
+          taLanj.placeholder = "Contoh: Berdasarkan bait tersebut, kesimpulan yang paling tepat adalah ....";
+          taLanj.value = q.soalLanjutan || "";
+          taLanj.addEventListener("input", function () {
+            questions[idx].soalLanjutan = this.value;
+            kgSaveDraft();
+          });
+          boxLanj.appendChild(taLanj);
+          card.appendChild(boxLanj);
+        }
+      }
+
+      // Pilihan Jawaban A, B, C, D
+      const optsGrid = document.createElement("div");
+      optsGrid.className = "kg-opts-grid";
+      const letters = ["A", "B", "C", "D"];
+      const useArabOpt = isTahfidz || q.opsiArab;
+
+      letters.forEach(function (letter) {
+        const keyField = "opsi" + letter;
+        const isKey = q.kunci === letter;
+
+        const box = document.createElement("div");
+        box.className = "kg-opt-box" + (isKey ? " is-key" : "");
+
+        const top = document.createElement("div");
+        top.className = "kg-opt-top";
+        top.innerHTML =
+          '<span class="kg-opt-label">Pilihan ' + letter + '</span>' +
+          '<button type="button" class="kg-key-pill' + (isKey ? ' active' : '') + '" onclick="kgSetKey(' + idx + ', \'' + letter + '\')">' +
+          (isKey ? '✅ Kunci Benar' : 'Jadikan Kunci') +
+          '</button>';
+        box.appendChild(top);
+
+        const inp = document.createElement(useArabOpt ? "textarea" : "input");
+        if (useArabOpt) {
+          inp.rows = 2;
+          inp.className = "kg-arab-input";
+          inp.placeholder = "Pilihan " + letter + " (Arab)...";
+        } else {
+          inp.type = "text";
+          inp.placeholder = "Isi pilihan " + letter + "...";
+        }
+        inp.id = "kg-opt-" + idx + "-" + letter;
+        inp.value = q[keyField] || "";
+        inp.addEventListener("input", function () {
+          questions[idx][keyField] = this.value;
+          kgSaveDraft();
+          updateStatusBar();
+        });
+        box.appendChild(inp);
+
+        if (useArabOpt) {
+          const mini = document.createElement("div");
+          mini.className = "kg-mini-bar";
+          mini.innerHTML =
+            '<button type="button" class="kg-chip-btn" onclick="kgInsertText(\'kg-opt-' + idx + '-' + letter + '\', \'﷽، \', ' + idx + ', \'' + keyField + '\')">+ ﷽،</button>' +
+            '<button type="button" class="kg-chip-btn" onclick="kgInsertText(\'kg-opt-' + idx + '-' + letter + '\', \' ﴿١﴾\', ' + idx + ', \'' + keyField + '\')">+ ﴿١﴾</button>';
+          box.appendChild(mini);
+        }
+
+        optsGrid.appendChild(box);
+      });
+
+      card.appendChild(optsGrid);
+      container.appendChild(card);
+    });
+
+    updateStatusBar();
+  }
+
+  // === AKSI SOAL ===
+  window.kgAddQuestions = function (count) {
+    for (let i = 0; i < count; i++) {
+      questions.push(createEmptyQuestion());
+    }
+    renderQuestions();
+    kgSaveDraft();
+    kgToast("➕ Ditambahkan " + count + " soal baru (Total: " + questions.length + ").");
+  };
+
+  window.kgDeleteQuestion = function (idx) {
+    if (questions.length <= 1) {
+      if (!confirm("Ini adalah soal terakhir. Kosongkan isinya?")) return;
+      questions[0] = createEmptyQuestion();
+    } else {
+      if (!confirm("Hapus Soal " + (idx + 1) + "?")) return;
+      questions.splice(idx, 1);
+    }
+    renderQuestions();
+    kgSaveDraft();
+  };
+
+  window.kgDuplicateQuestion = function (idx) {
+    const copy = JSON.parse(JSON.stringify(questions[idx]));
+    questions.splice(idx + 1, 0, copy);
+    renderQuestions();
+    kgSaveDraft();
+    kgToast("📄 Soal " + (idx + 1) + " diduplikat.");
+  };
+
+  window.kgMoveQuestion = function (idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= questions.length) return;
+    const temp = questions[idx];
+    questions[idx] = questions[target];
+    questions[target] = temp;
+    renderQuestions();
+    kgSaveDraft();
+  };
+
+  window.kgSetKey = function (idx, letter) {
+    questions[idx].kunci = letter;
+    renderQuestions();
+    kgSaveDraft();
+  };
+
+  window.kgToggleExtra = function (idx, flag) {
+    questions[idx][flag] = !questions[idx][flag];
+    renderQuestions();
+    kgSaveDraft();
+  };
+
+  window.kgToggleOpsiArab = function (idx) {
+    questions[idx].opsiArab = !questions[idx].opsiArab;
+    renderQuestions();
+    kgSaveDraft();
+  };
+
+  window.kgInsertText = function (elId, textToInsert, qIdx, fieldName) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const start = el.selectionStart || el.value.length;
+    const end = el.selectionEnd || el.value.length;
+    el.value = el.value.substring(0, start) + textToInsert + el.value.substring(end);
+    questions[qIdx][fieldName] = el.value;
+    el.focus();
+    el.selectionStart = el.selectionEnd = start + textToInsert.length;
+    kgSaveDraft();
+    updateStatusBar();
+  };
+
+  // === GENERATE KODE HTML PERSIS TEMPLATE UJIAN ===
+  function getConfig() {
+    return {
+      mode: currentMode,
+      kelas: document.getElementById("cfg-kelas").value.trim() || "8",
+      materi: document.getElementById("cfg-materi").value.trim() || "FIQIH",
+      materiKet: document.getElementById("cfg-materi-ket").value.trim(),
+      ta: document.getElementById("cfg-ta").value.trim() || "Semester 1 TA 2026-2027",
+      user: document.getElementById("cfg-user").value.trim() || "kdk8",
+      pass: document.getElementById("cfg-pass").value.trim() || "1984",
+      maksPelanggaran: Math.max(0, parseInt(document.getElementById("cfg-maks-pelanggaran").value, 10) || 0),
+      urlScript: document.getElementById("cfg-url-script").value.trim(),
+      loginTitle: document.getElementById("cfg-login-title").value.trim() || "🔒 KELAS 8",
+      loginSub: document.getElementById("cfg-login-sub").value.trim() || "Materi Ujian",
+      sectionTitle: document.getElementById("cfg-section-title").value.trim() || "MATERI UJIAN",
+      jenisUjian: document.getElementById("cfg-jenis-ujian").value.trim() || "Sumatif Akhir Semester 1",
+      pelajaran: document.getElementById("cfg-pelajaran").value.trim() || "KDK",
+      heroTitle: document.getElementById("cfg-hero-title").value.trim() || "Soal Ujian<br />Kecakapan Dasar Keagamaan (KDK)",
+      tahfidzInst: document.getElementById("cfg-tahfidz-inst").value.trim() || "Lanjutan dari ayat di bawah ini adalah..",
+      phSekolah: document.getElementById("cfg-ph-sekolah").value.trim() || "SMPN 1",
+      phKec: document.getElementById("cfg-ph-kec").value.trim() || "Magersari",
+      phKab: document.getElementById("cfg-ph-kab").value.trim() || "Mojokerto",
+      phKelas: document.getElementById("cfg-ph-kelas").value.trim() || "8A",
+      imgLogin: document.getElementById("cfg-img-login").value.trim(),
+      imgHero: document.getElementById("cfg-img-hero").value.trim()
+    };
+  }
+
+  function buildFinalExamHtml() {
+    const cfg = getConfig();
+    const isTahfidz = cfg.mode === "tahfidz";
+    const total = questions.length;
+    const antiCurangAktif = cfg.maksPelanggaran > 0;
+
+    // Ekstrak bagian TA untuk Slide 0 (misal "TA 2026-2027")
+    const taMatch = cfg.ta.match(/TA\s*[\d\-\/]+/i);
+    const taShort = taMatch ? taMatch[0] : cfg.ta;
+
+    // CSS khusus sesuai mode
+    const modeCss = isTahfidz
+      ? `  /* Anti Copy-Paste untuk Soal & Pilihan Jawaban (Tetap menjaga gaya RTL .arab dari tema) */
+  .kotak-soal,
+  .pilihan-jawaban,
+  .arab {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }`
+      : `  /* Gaya untuk soal teks Latin & campuran bait Arab + Anti Copy-Paste */
+  .kotak-soal {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .kotak-soal ol {
+    text-align: left;
+    direction: ltr;
+    padding-left: 22px;
+    margin: 8px 0 15px 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .soal-text {
+    text-align: left;
+    direction: ltr;
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .bait-arab {
+    direction: rtl;
+    text-align: center;
+    font-size: 22px;
+    line-height: 2;
+    background: #f5f9f5;
+    border-right: 4px solid #2e7d32;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin: 12px 0 16px 0;
+  }
+
+  .pilihan-jawaban {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    direction: ltr;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .pilihan-jawaban.arab {
+    direction: rtl;
+    text-align: right;
+    font-family: Amiri, serif;
+    font-size: 21px;
+    line-height: 2;
+  }
+
+  .pilihan-jawaban input[type="radio"] {
+    margin-top: 4px;
+    flex-shrink: 0;
+  }`;
+
+    // Render semua slide soal
+    const slidesHtml = questions
+      .map(function (q, idx) {
+        const num = idx + 1;
+        let inner = "";
+
+        if (isTahfidz) {
+          const inst = escapeHtml(q.instruksi || cfg.tahfidzInst);
+          inner += `            <p style="text-align: center"><b>Soal ${num}</b><br />${inst}</p>\n`;
+          inner += `            <p class="arab"><b>${formatRichText(q.baitArab)}</b></p>\n`;
+          ["A", "B", "C", "D"].forEach(function (huruf) {
+            inner += `            <label class="pilihan-jawaban arab">\n`;
+            inner += `              <input type="radio" name="soal${num}" value="${huruf}" />${formatRichText(q["opsi" + huruf])}</label>\n`;
+          });
+        } else {
+          inner += `            <p style="text-align: center"><b>Soal ${num}</b></p>\n`;
+          if (q.soal && q.soal.trim()) {
+            inner += `            <p class="soal-text"><b>${formatRichText(q.soal.trim())}</b></p>\n`;
+          }
+          if (q.listText && q.listText.trim()) {
+            const items = q.listText
+              .split(/\r?\n/)
+              .map(function (l) { return l.replace(/^\s*\d+[\.\)]\s*/, "").trim(); })
+              .filter(Boolean);
+            if (items.length) {
+              inner += `            <ol>\n`;
+              items.forEach(function (it) {
+                inner += `              <li>${formatRichText(it)}</li>\n`;
+              });
+              inner += `            </ol>\n`;
+            }
+          }
+          if (q.baitArab && q.baitArab.trim()) {
+            inner += `            <p class="arab bait-arab">${formatRichText(q.baitArab.trim())}</p>\n`;
+          }
+          if (q.soalLanjutan && q.soalLanjutan.trim()) {
+            inner += `            <p class="soal-text"><b>${formatRichText(q.soalLanjutan.trim())}</b></p>\n`;
+          }
+          const optClass = q.opsiArab ? "pilihan-jawaban arab" : "pilihan-jawaban";
+          ["A", "B", "C", "D"].forEach(function (huruf) {
+            inner += `            <label class="${optClass}"><input type="radio" name="soal${num}" value="${huruf}" />${formatRichText(q["opsi" + huruf])}</label>\n`;
+          });
+        }
+
+        return `        <div id="slide${num}" class="slide-soal">\n          <div class="kotak-soal">\n${inner}          </div>\n        </div>`;
+      })
+      .join("\n\n");
+
+    const kunciLines = questions
+      .map(function (q, idx) {
+        return `          soal${idx + 1}: ${JSON.stringify(q.kunci || "A")},`;
+      })
+      .join("\n");
+
+    const materiSlide0 = cfg.materiKet
+      ? `<b>${escapeHtml(cfg.materi)}</b> ${escapeHtml(cfg.materiKet)}`
+      : `<b>${escapeHtml(cfg.materi)}</b>`;
+
+    const tataTertibBlock = antiCurangAktif
+      ? `            <div style="background: #fff8e1; border: 1px solid #ffb300; border-radius: 8px; padding: 10px 12px; color: #6d4c41; margin-bottom: 12px;">
+              <b>⚠️ Tata Tertib Ujian:</b><br />
+              Dilarang membuka aplikasi lain, pindah tab, atau menyalin teks soal. Jika keluar dari halaman ujian sebanyak <b>${cfg.maksPelanggaran} kali</b>, ujian akan otomatis berakhir dan nilai langsung terkirim ke guru.
+            </div>`
+      : "";
+
+    const scOpen = "<script>";
+    const scClose = "<" + "/script>";
+
+    return `<style>
+  /* Overlay Login Full Screen */
+  #login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Arial", sans-serif;
+  }
+
+  /* Kotak Login */
+  .login-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 350px;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
+    border-top: 5px solid #2e7d32;
+    box-sizing: border-box;
+  }
+
+  .login-title {
+    color: #2e7d32;
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .input-group {
+    margin-bottom: 15px;
+    text-align: left;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+  }
+
+  .login-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  .login-input:focus {
+    border-color: #4caf50;
+    outline: none;
+  }
+
+  .btn-login {
+    background: #2e7d32;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+  }
+
+  .btn-login:active {
+    transform: scale(0.95);
+  }
+
+  #error-msg {
+    color: red;
+    font-size: 13px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Bar Status Pengawas Anti-Curang */
+  #bar-pengawas {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff3e0;
+    border: 1.5px solid #ff9800;
+    color: #e65100;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-family: "Arial", sans-serif;
+    font-size: 13.5px;
+    font-weight: bold;
+  }
+
+  #badge-pelanggaran {
+    background: #d32f2f;
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12.5px;
+  }
+
+  /* Modal Peringatan Pindah Aplikasi */
+  #modal-peringatan {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-family: "Arial", sans-serif;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  .modal-peringatan-box {
+    background: #ffffff;
+    border-top: 6px solid #d32f2f;
+    border-radius: 14px;
+    padding: 22px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .btn-lanjut-ujian {
+    background: #d32f2f;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+  }
+
+${modeCss}
+</style>
+
+<!-- MODAL PERINGATAN PINDAH APLIKASI -->
+<div id="modal-peringatan">
+  <div class="modal-peringatan-box">
+    <div style="font-size: 40px; margin-bottom: 8px;">⚠️</div>
+    <h3 id="judul-peringatan" style="color: #c62828; margin: 0 0 10px 0;">
+      PERINGATAN PELANGGARAN!
+    </h3>
+    <p id="isi-peringatan" style="font-size: 14.5px; color: #333; line-height: 1.5; margin: 0;">
+      Anda terdeteksi meninggalkan halaman ujian.
+    </p>
+    <p style="font-size: 13px; color: #b71c1c; background: #ffebee; padding: 10px; border-radius: 8px; margin-top: 12px;">
+      <b>Perhatian:</b> Jika mencapai <b>${cfg.maksPelanggaran} kali pelanggaran</b>, ujian akan otomatis berakhir dan nilai langsung dikirim ke guru.
+    </p>
+    <button class="btn-lanjut-ujian" onclick="tutupPeringatan()">
+      Saya Mengerti, Lanjutkan Ujian
+    </button>
+  </div>
+</div>
+
+<div id="login-overlay">
+  <div class="login-box">
+    <div class="separator" style="clear: both">
+      <a
+        href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqzTBrejcvdZRF9LUEVo03FjYqbY-isPtXDCMt7p9OnYXCJoCfSA68W1xpz-pLe-XPkgcf3Wa9XY_iinOSahkRnkVayiQ_pK69M2LRZ1dDuoq64M4QgZKKR7R0QzpL6hg0xWOVv85NYB20aTnLTts1rKb1lC8HXnFpoNq0Nz1gUcKbHYmdp43Pe_zC7O8/s1600/jombang-santri@0.5x.webp"
+        style="display: block; padding: 1em 0; text-align: center"
+      >
+        <img
+          alt=""
+          border="0"
+          style="max-width: 100%; height: auto; margin-bottom: -15px;"
+          src="${escapeHtml(cfg.imgLogin)}"
+        />
+      </a>
+    </div>
+
+    <div class="login-title" style="margin-bottom: 5px;">${escapeHtml(cfg.loginTitle)}</div>
+    <p style="font-size: 14px; color: #555; margin-top: 0; margin-bottom: 15px;">
+      <b>${escapeHtml(cfg.loginSub)}</b><br />
+      <span style="font-size: 12px;">(Silahkan masukkan User &amp; Password yang diberikan gurumu)</span>
+    </p>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input
+        type="text"
+        id="userLogin"
+        class="login-input"
+        placeholder="Masukkan username..."
+      />
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input
+        type="password"
+        id="passLogin"
+        class="login-input"
+        placeholder="Masukkan password..."
+      />
+    </div>
+
+    <button class="btn-login" onclick="cekCredential()">MASUK UJIAN</button>
+    <div id="error-msg">Username atau Password Salah!</div>
+  </div>
+</div>
+
+${scOpen}
+  function cekCredential() {
+    // --- ATUR PASSWORD DISINI ---
+    const userBenar = ${JSON.stringify(cfg.user)};
+    const passBenar = ${JSON.stringify(cfg.pass)};
+    // ----------------------------
+
+    var inputUser = document.getElementById("userLogin").value.trim();
+    var inputPass = document.getElementById("passLogin").value.trim();
+    var errorMsg = document.getElementById("error-msg");
+
+    if (inputUser === userBenar && inputPass === passBenar) {
+      document.getElementById("login-overlay").style.display = "none";
+      document.getElementById("landing-page").style.display = "block";
+      document.body.classList.add("is-landing-page");
+    } else {
+      errorMsg.style.display = "block";
+      document.querySelector(".login-box").style.animation = "shake 0.5s";
+      setTimeout(() => {
+        document.querySelector(".login-box").style.animation = "none";
+      }, 500);
+    }
+  }
+
+  document.body.classList.add("is-landing-page");
+${scClose}
+
+<div id="landing-page" style="display: none">
+  <!--## BAGIAN HEADLINE / HERO SECTION AWAL ##-->
+  <div class="landing-page-section headline-section">
+    <div class="section-container">
+      <div class="column column1">
+        <h2 class="headline-title">
+          ${cfg.heroTitle}
+        </h2>
+        <div class="headline-desc">Kelas ${escapeHtml(cfg.kelas)} ${escapeHtml(cfg.ta)}</div>
+        <div class="cta-btns"></div>
+      </div>
+      <div class="column column1">
+        <img
+          alt="Belajar Diniyah"
+          class="headline-img"
+          height="450"
+          loading="eager"
+          src="${escapeHtml(cfg.imgHero)}"
+          width="450"
+        />
+      </div>
+    </div>
+  </div>
+  <!--## BAGIAN HEADLINE / HERO SECTION AKHIR ##-->
+
+  <!--## BAGIAN STATISTIK AWAL ##-->
+  <div class="landing-page-section stats-section">
+    <div class="section-container">
+      <div class="stat-box">
+        <div class="stat-number">Online</div>
+        <div class="stat-desc"></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">KELAS ${escapeHtml(cfg.kelas)}</div>
+        <div class="stat-desc"></div>
+      </div>
+    </div>
+  </div>
+  <!--## BAGIAN STATISTIK AKHIR ##-->
+
+  <!--## BAGIAN FAQ AWAL ##-->
+  <div class="landing-page-section faq-section">
+    <div class="section-container">
+      <div class="section-title">
+        <h2>${escapeHtml(cfg.sectionTitle)}<br />${escapeHtml(cfg.jenisUjian)} ${escapeHtml(taShort)}</h2>
+      </div>
+      <div class="faq-desc"></div>
+
+      <div id="quiz-container">
+        <!-- BAR PENGAWAS (MUNCUL SAAT UJIAN DIMULAI) -->
+        <div id="bar-pengawas">
+          <span>🛡️ Mode Pengawas Aktif — Jangan keluar dari halaman ujian!</span>
+          <span id="badge-pelanggaran">Pelanggaran: <span id="jumlah-pelanggaran">0</span> / ${cfg.maksPelanggaran}</span>
+        </div>
+
+        <div id="slide0" class="slide-soal aktif" style="display: block">
+          <div
+            style="
+              padding: 25px;
+              border: 3px solid #4caf50;
+              border-radius: 15px;
+              background: #e8f5e9;
+              font-family: 'Arial', sans-serif;
+            "
+          >
+            <h2 style="margin-top: 0; color: #2e7d32; text-align: center">
+              ${escapeHtml(cfg.jenisUjian)}<br />
+              ${escapeHtml(taShort)}
+            </h2>
+            <p>
+              Kelas: <b>${escapeHtml(cfg.kelas)}</b><br />
+              Pelajaran: <b>${escapeHtml(cfg.pelajaran)}</b><br />
+              Materi: ${materiSlide0}<br />
+              Soal: <b>${total} Soal Pilihan Ganda</b>
+            </p>
+${tataTertibBlock}
+            <p style="text-align: center; color: #666">
+              Silahkan lengkapi data berikut untuk memulai.
+            </p>
+            <hr style="border: 1px dashed #a5d6a7" />
+
+            <div style="margin-bottom: 15px">
+              <label style="font-weight: bold; color: #333">Nama Lembaga/Sekolah:</label><br />
+              <input
+                type="text"
+                id="inputSekolah"
+                placeholder="Contoh: ${escapeHtml(cfg.phSekolah)}"
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid #4caf50;
+                  border-radius: 5px;
+                  box-sizing: border-box;
+                  margin-top: 5px;
+                "
+              />
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-bottom: 15px">
+              <div style="flex: 1">
+                <label style="font-weight: bold; color: #333">Kecamatan:</label><br />
+                <input
+                  type="text"
+                  id="inputKecamatan"
+                  placeholder="Contoh: ${escapeHtml(cfg.phKec)}"
+                  style="
+                    width: 100%;
+                    padding: 10px;
+                    border: 1px solid #4caf50;
+                    border-radius: 5px;
+                    box-sizing: border-box;
+                    margin-top: 5px;
+                  "
+                />
+              </div>
+              <div style="flex: 1">
+                <label style="font-weight: bold; color: #333">Kab/Kota:</label><br />
+                <input
+                  type="text"
+                  id="inputKabupaten"
+                  placeholder="Contoh: ${escapeHtml(cfg.phKab)}"
+                  style="
+                    width: 100%;
+                    padding: 10px;
+                    border: 1px solid #4caf50;
+                    border-radius: 5px;
+                    box-sizing: border-box;
+                    margin-top: 5px;
+                  "
+                />
+              </div>
+            </div>
+
+            <div style="margin-bottom: 15px">
+              <label style="font-weight: bold; color: #333">Nama Lengkap Siswa:</label><br />
+              <input
+                type="text"
+                id="inputNama"
+                placeholder="Contoh: Muhammad Zaidun"
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid #4caf50;
+                  border-radius: 5px;
+                  box-sizing: border-box;
+                  margin-top: 5px;
+                "
+              />
+            </div>
+
+            <div style="display: flex; gap: 15px">
+              <div style="flex: 1">
+                <label style="font-weight: bold; color: #333">Kelas:</label><br />
+                <input
+                  type="text"
+                  id="inputKelas"
+                  placeholder="Contoh: ${escapeHtml(cfg.phKelas)}"
+                  style="
+                    width: 100%;
+                    padding: 10px;
+                    border: 1px solid #4caf50;
+                    border-radius: 5px;
+                    box-sizing: border-box;
+                    margin-top: 5px;
+                  "
+                />
+              </div>
+              <div style="flex: 1">
+                <label style="font-weight: bold; color: #333">No. Absen:</label><br />
+                <input
+                  type="number"
+                  id="inputAbsen"
+                  placeholder="0"
+                  style="
+                    width: 100%;
+                    padding: 10px;
+                    border: 1px solid #4caf50;
+                    border-radius: 5px;
+                    box-sizing: border-box;
+                    margin-top: 5px;
+                  "
+                />
+              </div>
+            </div>
+
+            <div style="margin-top: 25px; text-align: center">
+              <button
+                onclick="mulaiUjian()"
+                style="
+                  background: #2e7d32;
+                  color: white;
+                  font-size: 18px;
+                  padding: 12px 30px;
+                  border: none;
+                  border-radius: 30px;
+                  cursor: pointer;
+                  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+                  width: 100%;
+                "
+              >
+                🚀 MULAI MENGERJAKAN
+              </button>
+            </div>
+          </div>
+        </div>
+
+${slidesHtml}
+
+        <div id="navigasi-bawah" class="tombol-navigasi" style="display: none">
+          <button id="btnPrev" class="btn-nav" onclick="gantiSlide(-1)">Sebelumnya</button>
+          <button id="btnNext" class="btn-nav" onclick="gantiSlide(1)">Selanjutnya</button>
+          <button id="btnFinish" class="btn-nav btn-selesai" onclick="hitungSkor(false)">Selesai &amp; Kirim</button>
+        </div>
+      </div>
+
+      <div
+        id="hasilAkhir"
+        style="
+          margin-top: 20px;
+          text-align: center;
+          font-size: 1.2em;
+          display: none;
+        "
+      ></div>
+
+      ${scOpen}
+        // --- DATA & CONFIG ---
+        const kunciJawaban = {
+${kunciLines}
+        };
+
+        let slideAktif = 0;
+        const totalSoal = ${total};
+        let dataTerakhir = null;
+
+        // --- VARIABEL ANTI-CURANG ---
+        let ujianBerlangsung = false;
+        let sudahTerkirim = false;
+        let perluKirimUlangOtomatis = false;
+        let jumlahPelanggaran = 0;
+        const maksPelanggaran = ${cfg.maksPelanggaran};
+        let waktuPelanggaranTerakhir = 0;
+
+        // URL WEB APP GOOGLE APPS SCRIPT SPREADSHEET TUJUAN
+        const urlScript = ${JSON.stringify(cfg.urlScript)};
+
+        // --- PROTEKSI ANTI COPY-PASTE ---
+        const quizArea = document.getElementById("quiz-container");
+        if (quizArea) {
+          ["copy", "cut", "contextmenu", "selectstart"].forEach(function (evName) {
+            quizArea.addEventListener(evName, function (e) {
+              if (!ujianBerlangsung) return;
+              const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+              if (tag !== "INPUT" && tag !== "TEXTAREA") {
+                e.preventDefault();
+              }
+            });
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (!ujianBerlangsung) return;
+          const key = e.key ? e.key.toLowerCase() : "";
+          if (
+            (e.ctrlKey || e.metaKey) &&
+            (key === "c" || key === "x" || key === "a" || key === "u" || key === "p" || key === "s")
+          ) {
+            e.preventDefault();
+          }
+          if (e.key === "F12") {
+            e.preventDefault();
+          }
+        });
+
+        // --- DETEKSI PINDAH APLIKASI / TAB ---
+        function tampilkanPeringatan(ke, maks, alasan) {
+          const modal = document.getElementById("modal-peringatan");
+          const judul = document.getElementById("judul-peringatan");
+          const isi = document.getElementById("isi-peringatan");
+          if (judul) {
+            judul.innerText = "PERINGATAN KE-" + ke + " DARI " + maks + "!";
+          }
+          if (isi) {
+            isi.innerHTML =
+              "Anda terdeteksi <b>" +
+              alasan +
+              "</b>.<br>Aktivitas ini tercatat pada laporan ujian Anda.";
+          }
+          if (modal) {
+            modal.style.display = "flex";
+          }
+        }
+
+        function tutupPeringatan() {
+          const modal = document.getElementById("modal-peringatan");
+          if (modal) {
+            modal.style.display = "none";
+          }
+        }
+
+        function catatPelanggaran(alasan) {
+          if (!ujianBerlangsung || sudahTerkirim || maksPelanggaran <= 0) return;
+
+          const sekarang = Date.now();
+          if (sekarang - waktuPelanggaranTerakhir < 2000) return;
+          waktuPelanggaranTerakhir = sekarang;
+
+          jumlahPelanggaran++;
+          const counterEl = document.getElementById("jumlah-pelanggaran");
+          if (counterEl) {
+            counterEl.innerText = jumlahPelanggaran;
+          }
+
+          if (jumlahPelanggaran >= maksPelanggaran) {
+            tutupPeringatan();
+            hitungSkor(true);
+          } else {
+            tampilkanPeringatan(jumlahPelanggaran, maksPelanggaran, alasan);
+          }
+        }
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden && ujianBerlangsung) {
+            catatPelanggaran("keluar dari halaman ujian / pindah aplikasi atau tab");
+          } else if (!document.hidden && sudahTerkirim && perluKirimUlangOtomatis && dataTerakhir) {
+            perluKirimUlangOtomatis = false;
+            kirimKeServer(dataTerakhir);
+          }
+        });
+
+        window.addEventListener("blur", function () {
+          if (!ujianBerlangsung) return;
+          setTimeout(function () {
+            if (ujianBerlangsung && !document.hasFocus()) {
+              catatPelanggaran("membuka aplikasi lain / layar terbagi (split-screen)");
+            }
+          }, 300);
+        });
+
+        window.addEventListener("focus", function () {
+          if (sudahTerkirim && perluKirimUlangOtomatis && dataTerakhir) {
+            perluKirimUlangOtomatis = false;
+            kirimKeServer(dataTerakhir);
+          }
+        });
+
+        // --- FUNGSI MULAI UJIAN ---
+        function mulaiUjian() {
+          var sek = document.getElementById("inputSekolah").value.trim();
+          var kec = document.getElementById("inputKecamatan").value.trim();
+          var kab = document.getElementById("inputKabupaten").value.trim();
+          var nam = document.getElementById("inputNama").value.trim();
+          var kls = document.getElementById("inputKelas").value.trim();
+          var abs = document.getElementById("inputAbsen").value.trim();
+
+          if (
+            sek === "" ||
+            kec === "" ||
+            kab === "" ||
+            nam === "" ||
+            kls === "" ||
+            abs === ""
+          ) {
+            alert(
+              "⚠️ Data belum lengkap!\\n\\nMohon isi Nama Sekolah, Kecamatan, Kabupaten, Nama Siswa, Kelas, dan No Absen sebelum memulai."
+            );
+            return;
+          }
+
+          ujianBerlangsung = true;
+          if (maksPelanggaran > 0) {
+            document.getElementById("bar-pengawas").style.display = "flex";
+          }
+          document.getElementById("navigasi-bawah").style.display = "flex";
+          gantiSlide(1);
+        }
+
+        // --- NAVIGASI ---
+        function gantiSlide(n) {
+          if (slideAktif === 0 && n === 1) {
+            slideAktif = 1;
+            showSlide(1);
+            return;
+          }
+
+          slideAktif += n;
+          showSlide(slideAktif);
+        }
+
+        function showSlide(n) {
+          if (n > totalSoal) slideAktif = totalSoal;
+          if (n < 1) slideAktif = 1;
+
+          let slides = document.getElementsByClassName("slide-soal");
+          for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+          }
+
+          let slideTarget = document.getElementById("slide" + slideAktif);
+          if (slideTarget) {
+            slideTarget.style.display = "block";
+          }
+
+          const btnPrev = document.getElementById("btnPrev");
+          const btnNext = document.getElementById("btnNext");
+          const btnFinish = document.getElementById("btnFinish");
+
+          if (slideAktif === 1) {
+            btnPrev.disabled = true;
+            btnPrev.style.opacity = "0.5";
+          } else {
+            btnPrev.disabled = false;
+            btnPrev.style.opacity = "1";
+          }
+
+          if (slideAktif === totalSoal) {
+            btnNext.style.display = "none";
+            btnFinish.style.display = "block";
+          } else {
+            btnNext.style.display = "block";
+            btnFinish.style.display = "none";
+          }
+        }
+
+        // --- KIRIM DATA KE SPREADSHEET ---
+        function kirimKeServer(dataKirim) {
+          const statusEl = document.getElementById("statusKirim");
+          if (statusEl) {
+            statusEl.innerHTML =
+              '<span style="color:#E65100; font-weight:bold;">⏳ Sedang mengirim nilai ke server...</span>';
+          }
+
+          fetch(urlScript, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(dataKirim),
+          })
+            .then((res) => res.text())
+            .then((hasil) => {
+              if (hasil.indexOf("Success") !== -1) {
+                perluKirimUlangOtomatis = false;
+                if (statusEl) {
+                  statusEl.innerHTML =
+                    '<span style="color:#2E7D32; font-weight:bold;">✅ Data jawaban berhasil tersimpan di server.</span>';
+                }
+              } else {
+                throw new Error(hasil);
+              }
+            })
+            .catch((err) => {
+              console.error("Gagal kirim:", err);
+              perluKirimUlangOtomatis = true;
+              if (statusEl) {
+                statusEl.innerHTML = \`
+                  <span style="color:#C62828; font-weight:bold;">❌ Gagal mengirim ke server. Pastikan koneksi stabil lalu klik Kirim Ulang.</span><br />
+                  <button onclick="kirimKeServer(dataTerakhir)" style="margin-top:8px; background:#D32F2F; color:white; padding:8px 16px; border:none; border-radius:5px; cursor:pointer;">
+                    🔁 Kirim Ulang Nilai
+                  </button>
+                \`;
+              }
+            });
+        }
+
+        // --- HITUNG SKOR & TAMPILKAN HASIL ---
+        function hitungSkor(isAutoSubmit) {
+          if (sudahTerkirim) return;
+          sudahTerkirim = true;
+          ujianBerlangsung = false;
+          tutupPeringatan();
+
+          const btnFinish = document.getElementById("btnFinish");
+          if (btnFinish) {
+            btnFinish.disabled = true;
+            btnFinish.innerText = "Mengirim...";
+          }
+
+          var sekolah = document.getElementById("inputSekolah").value.trim();
+          var kecamatan = document.getElementById("inputKecamatan").value.trim();
+          var kabupaten = document.getElementById("inputKabupaten").value.trim();
+          var nama = document.getElementById("inputNama").value.trim();
+          var kelas = document
+            .getElementById("inputKelas")
+            .value.trim()
+            .toUpperCase()
+            .replace(/\\s+/g, "");
+          var absen = document.getElementById("inputAbsen").value.trim();
+
+          let jumlahBenar = 0;
+          let detailLaporanHTML = [];
+          let detailLaporanText = [];
+
+          for (let i = 1; i <= totalSoal; i++) {
+            let namaRadio = "soal" + i;
+            let jawabanUser = document.querySelector(
+              'input[name="' + namaRadio + '"]:checked'
+            );
+
+            let statusJawab = "❌ Salah";
+            let statusText = "SALAH";
+
+            if (jawabanUser && jawabanUser.value === kunciJawaban[namaRadio]) {
+              jumlahBenar++;
+              statusJawab = "✅ Benar";
+              statusText = "BENAR";
+            } else if (!jawabanUser) {
+              statusJawab = "➖ Kosong";
+              statusText = "KOSONG";
+            }
+
+            detailLaporanHTML.push("<b>No " + i + ":</b> " + statusJawab);
+            detailLaporanText.push(i + ". " + statusText);
+          }
+
+          let nilaiAkhir = Math.round((jumlahBenar / totalSoal) * 100);
+
+          let labelPengawas = "[AMAN | Pindah App: 0x]";
+          let infoPengawasHTML =
+            '<span style="color:#2E7D32; font-weight:bold;">✅ Aman (0 pelanggaran)</span>';
+
+          if (isAutoSubmit) {
+            labelPengawas = "[AUTO-SUBMIT | Pindah App: " + jumlahPelanggaran + "x]";
+            infoPengawasHTML =
+              '<span style="color:#C62828; font-weight:bold;">⛔ Auto-Submit (Pindah aplikasi ' +
+              jumlahPelanggaran +
+              "x)</span>";
+          } else if (jumlahPelanggaran > 0) {
+            labelPengawas = "[PERINGATAN | Pindah App: " + jumlahPelanggaran + "x]";
+            infoPengawasHTML =
+              '<span style="color:#E65100; font-weight:bold;">⚠️ Pindah aplikasi ' +
+              jumlahPelanggaran +
+              "x</span>";
+          }
+
+          let stringRekap = labelPengawas + " " + detailLaporanText.join(", ");
+
+          dataTerakhir = {
+            sekolah: sekolah,
+            kecamatan: kecamatan,
+            kabupaten: kabupaten,
+            nama: nama,
+            kelas: kelas,
+            absen: absen,
+            nilai: nilaiAkhir,
+            rincian: stringRekap,
+          };
+
+          document.getElementById("quiz-container").style.display = "none";
+
+          let wadahHasil = document.getElementById("hasilAkhir");
+          wadahHasil.style.display = "block";
+
+          let htmlLaporan = detailLaporanHTML.join("<br>");
+          let judulHasil = isAutoSubmit
+            ? '<h2 style="color: #C62828;">⛔ Ujian Dihentikan Otomatis</h2><p style="font-size:14px; color:#B71C1C; margin-top:-8px;">Anda terdeteksi meninggalkan halaman ujian sebanyak ' + maksPelanggaran + ' kali.</p>'
+            : '<h2 style="color: #2E7D32;">Terima Kasih!</h2>';
+
+          wadahHasil.innerHTML = \`
+            <div style="padding: 20px; background: \${isAutoSubmit ? "#FFEBEE" : "#E3F2FD"}; border: 2px solid \${isAutoSubmit ? "#D32F2F" : "#2196F3"}; border-radius: 10px;">
+              \${judulHasil}
+              <p id="statusKirim">⏳ Sedang mengirim nilai ke server...</p>
+
+              <div style="background:white; padding:15px; text-align:left; border-radius:5px; margin:15px 0;">
+                <b>Nama:</b> \${nama}<br>
+                <b>Kelas:</b> \${kelas} (Absen \${absen})<br>
+                <b>Asal:</b> \${sekolah} (\${kecamatan})<br>
+                <b>Status Pengawas:</b> \${infoPengawasHTML}<br>
+                <b>Nilai:</b> <span style="color:#2E7D32; font-weight:bold; font-size:1.2em;">\${nilaiAkhir}</span>
+                <hr>
+                <div style="max-height: 200px; overflow-y: auto; background: #f9f9f9; padding: 10px; border: 1px solid #ddd;">
+                  \${htmlLaporan}
+                </div>
+              </div>
+
+              <button onclick="location.reload()" style="background: #FF9800; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                🔄 Kembali ke Halaman Utama
+              </button>
+            </div>
+          \`;
+
+          kirimKeServer(dataTerakhir);
+        }
+      ${scClose}
+    </div>
+  </div>
+</div>`;
+  }
+
+  window.kgGenerateHtml = function (scrollToResult) {
+    const warnings = [];
+    const url = document.getElementById("cfg-url-script").value.trim();
+    if (!url) warnings.push("URL Web App Google Apps Script masih kosong (nilai tidak akan terkirim ke Spreadsheet).");
+
+    const kosongList = [];
+    questions.forEach(function (q, idx) {
+      const hasMain = currentMode === "tahfidz" ? q.baitArab.trim() : (q.soal.trim() || q.baitArab.trim());
+      if (!hasMain || !q.opsiA.trim() || !q.opsiB.trim() || !q.opsiC.trim() || !q.opsiD.trim()) {
+        kosongList.push(idx + 1);
+      }
+    });
+    if (kosongList.length) {
+      warnings.push("Soal nomor " + kosongList.join(", ") + " masih ada teks/pilihan yang kosong.");
+    }
+
+    const vBox = document.getElementById("kg-validation-msg");
+    if (warnings.length) {
+      vBox.style.display = "block";
+      vBox.style.background = "#fffbeb";
+      vBox.style.border = "1px solid #f59e0b";
+      vBox.style.color = "#92400e";
+      vBox.innerHTML = "<b>⚠️ Catatan Pemeriksaan:</b><br>• " + warnings.join("<br>• ");
+    } else {
+      vBox.style.display = "block";
+      vBox.style.background = "#ecfdf5";
+      vBox.style.border = "1px solid #16a34a";
+      vBox.style.color = "#166534";
+      vBox.innerHTML = "✅ <b>Semua " + questions.length + " soal &amp; pengaturan sudah lengkap!</b> Klik <b>Salin Kode HTML</b> lalu tempel di Tampilan HTML Blogger.";
+    }
+
+    const htmlCode = buildFinalExamHtml();
+    document.getElementById("kg-output-code").value = htmlCode;
+
+    if (scrollToResult) {
+      document.getElementById("kg-output-section").scrollIntoView({ behavior: "smooth" });
+      kgToast("⚡ Kode HTML berhasil dibuat (" + questions.length + " soal)!");
+    }
+  };
+
+  window.kgCopyOutput = function () {
+    const ta = document.getElementById("kg-output-code");
+    if (!ta.value.trim()) {
+      window.kgGenerateHtml(false);
+    }
+    const text = ta.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        kgToast("✅ Kode HTML berhasil disalin! Langsung paste di Blogger.");
+      }).catch(function () {
+        ta.select();
+        document.execCommand("copy");
+        kgToast("✅ Kode HTML berhasil disalin!");
+      });
+    } else {
+      ta.select();
+      document.execCommand("copy");
+      kgToast("✅ Kode HTML berhasil disalin!");
+    }
+  };
+
+  window.kgDownloadHtml = function () {
+    const ta = document.getElementById("kg-output-code");
+    if (!ta.value.trim()) {
+      window.kgGenerateHtml(false);
+    }
+    const cfg = getConfig();
+    const slug = ("soal-kelas-" + cfg.kelas + "-" + cfg.materi)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    const blob = new Blob([ta.value], { type: "text/html;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (slug || "soal-ujian") + ".html";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    kgToast("💾 File HTML berhasil diunduh.");
+  };
+
+  // === PREVIEW MODAL ===
+  window.kgOpenPreview = function () {
+    const body = document.getElementById("kg-preview-body");
+    const cfg = getConfig();
+    const isTahfidz = cfg.mode === "tahfidz";
+
+    let html = '<div style="background:#e8f5e9; border:2px solid #4caf50; border-radius:10px; padding:12px 16px; margin-bottom:14px; font-size:13.5px;">';
+    html += '<b>' + escapeHtml(cfg.sectionTitle) + '</b> — Kelas <b>' + escapeHtml(cfg.kelas) + '</b> (' + escapeHtml(cfg.ta) + ')<br>';
+    html += 'Login: <code>' + escapeHtml(cfg.user) + '</code> / <code>' + escapeHtml(cfg.pass) + '</code> &nbsp;|&nbsp; Total: <b>' + questions.length + ' Soal</b>';
+    html += '</div>';
+
+    questions.forEach(function (q, idx) {
+      html += '<div class="kg-preview-item">';
+      if (isTahfidz) {
+        html += '<p style="text-align:center; margin-bottom:8px;"><b>Soal ' + (idx + 1) + '</b><br>' + escapeHtml(q.instruksi || cfg.tahfidzInst) + '</p>';
+        html += '<div class="kg-pv-bait"><b>' + formatRichText(q.baitArab) + '</b></div>';
+      } else {
+        html += '<p style="text-align:center; margin-bottom:8px;"><b>Soal ' + (idx + 1) + '</b></p>';
+        if (q.soal) html += '<p style="margin-bottom:8px;"><b>' + formatRichText(q.soal) + '</b></p>';
+        if (q.listText && q.listText.trim()) {
+          const items = q.listText.split(/\r?\n/).map(function (s) { return s.replace(/^\s*\d+[\.\)]\s*/, "").trim(); }).filter(Boolean);
+          html += '<ol style="padding-left:22px; margin:6px 0 10px;">' + items.map(function (it) { return '<li>' + formatRichText(it) + '</li>'; }).join("") + '</ol>';
+        }
+        if (q.baitArab) html += '<div class="kg-pv-bait">' + formatRichText(q.baitArab) + '</div>';
+        if (q.soalLanjutan) html += '<p style="margin-bottom:8px;"><b>' + formatRichText(q.soalLanjutan) + '</b></p>';
+      }
+
+      const useArab = isTahfidz || q.opsiArab;
+      ["A", "B", "C", "D"].forEach(function (h) {
+        const isCorrect = q.kunci === h;
+        const arabStyle = useArab ? ' style="direction:rtl; text-align:right; font-family:Amiri,serif; font-size:20px;"' : '';
+        html += '<div class="kg-pv-opt' + (isCorrect ? ' correct' : '') + '"' + arabStyle + '>';
+        html += '<b>' + h + '.</b> ' + formatRichText(q["opsi" + h]);
+        if (isCorrect) html += ' &nbsp;✅';
+        html += '</div>';
+      });
+      html += '</div>';
+    });
+
+    body.innerHTML = html;
+    document.getElementById("kg-preview-modal").classList.add("open");
+  };
+
+  // === IMPORT MASSAL (BULK PASTE) ===
+  window.kgOpenBulkModal = function () {
+    document.getElementById("kg-bulk-modal").classList.add("open");
+  };
+
+  window.kgProcessBulk = function () {
+    const raw = document.getElementById("kg-bulk-input").value.trim();
+    if (!raw) {
+      alert("Tempel dulu teks soal pada kotak yang tersedia.");
+      return;
+    }
+
+    const parsed = [];
+    const lines = raw.split(/\r?\n/);
+
+    // Cek apakah format Tabel Excel (mengandung TAB)
+    const tabLines = lines.filter(function (l) { return l.indexOf("\t") !== -1; });
+    if (tabLines.length >= 1 && tabLines.length >= lines.filter(Boolean).length * 0.6) {
+      tabLines.forEach(function (line) {
+        const cols = line.split("\t").map(function (c) { return c.trim(); });
+        if (cols.length < 5) return;
+        // Skip baris header jika ada
+        if (/^(no|nomor|soal|pertanyaan)$/i.test(cols[0])) return;
+
+        let startIdx = 0;
+        if (/^\d+$/.test(cols[0]) && cols.length >= 6) startIdx = 1;
+
+        const q = createEmptyQuestion();
+        const remaining = cols.slice(startIdx);
+        if (remaining.length >= 7) {
+          // Soal | Bait Arab | A | B | C | D | Kunci
+          if (currentMode === "tahfidz") {
+            q.instruksi = remaining[0] || q.instruksi;
+            q.baitArab = remaining[1];
+          } else {
+            q.soal = remaining[0];
+            q.baitArab = remaining[1];
+            if (q.baitArab) q.showBait = true;
+          }
+          q.opsiA = remaining[2] || "";
+          q.opsiB = remaining[3] || "";
+          q.opsiC = remaining[4] || "";
+          q.opsiD = remaining[5] || "";
+          q.kunci = (remaining[6] || "A").toUpperCase().replace(/[^ABCD]/g, "") || "A";
+        } else {
+          // Soal | A | B | C | D | Kunci
+          if (currentMode === "tahfidz") {
+            q.baitArab = remaining[0] || "";
+          } else {
+            q.soal = remaining[0] || "";
+          }
+          q.opsiA = remaining[1] || "";
+          q.opsiB = remaining[2] || "";
+          q.opsiC = remaining[3] || "";
+          q.opsiD = remaining[4] || "";
+          q.kunci = (remaining[5] || "A").toUpperCase().replace(/[^ABCD]/g, "") || "A";
+        }
+        parsed.push(q);
+      });
+    } else {
+      // Format Teks Biasa (1. Soal ... A. ... B. ... C. ... D. ... Kunci: B)
+      let cur = null;
+      let hasSeenOption = false;
+
+      function pushCur() {
+        if (cur && (cur.soal || cur.baitArab || cur.opsiA)) {
+          parsed.push(cur);
+        }
+      }
+
+      lines.forEach(function (rawLine) {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        // Kunci jawaban
+        const keyMatch = line.match(/^(?:kunci(?:\s+jawaban)?|jawaban|kj)\s*[:=\-]\s*([a-dA-D])\b/i);
+        if (keyMatch && cur) {
+          cur.kunci = keyMatch[1].toUpperCase();
+          return;
+        }
+
+        // Opsi A/B/C/D (boleh diawali * untuk menandai kunci)
+        const optMatch = line.match(/^(\*?)\s*([a-dA-D])\s*[\.\)]\s*(.+)$/);
+        if (optMatch && cur) {
+          const isStar = optMatch[1] === "*";
+          const letter = optMatch[2].toUpperCase();
+          let val = optMatch[3].trim();
+          if (/\(benar\)|\*\s*$/i.test(val)) {
+            cur.kunci = letter;
+            val = val.replace(/\s*\(benar\)\s*$|\s*\*\s*$/i, "").trim();
+          }
+          if (isStar) cur.kunci = letter;
+          cur["opsi" + letter] = val;
+          hasSeenOption = true;
+          return;
+        }
+
+        // Tag khusus Bait / Ayat Arab
+        const baitMatch = line.match(/^(?:bait|arab|ayat)\s*:\s*(.+)$/i);
+        if (baitMatch && cur) {
+          cur.baitArab = cur.baitArab ? cur.baitArab + "\n" + baitMatch[1].trim() : baitMatch[1].trim();
+          cur.showBait = true;
+          return;
+        }
+
+        // Tag khusus Lanjutan
+        const lanjMatch = line.match(/^lanjutan\s*:\s*(.+)$/i);
+        if (lanjMatch && cur) {
+          cur.soalLanjutan = cur.soalLanjutan ? cur.soalLanjutan + "\n" + lanjMatch[1].trim() : lanjMatch[1].trim();
+          cur.showLanjutan = true;
+          return;
+        }
+
+        // Awal Soal Baru (misal "1. ..." atau "Soal 1")
+        const qStartMatch = line.match(/^(?:soal\s*)?(\d+)\s*[\.\):\-]\s*(.*)$/i);
+        if (qStartMatch && (!cur || hasSeenOption)) {
+          pushCur();
+          cur = createEmptyQuestion();
+          hasSeenOption = false;
+          const text = qStartMatch[2].trim();
+          if (currentMode === "tahfidz") {
+            cur.baitArab = text;
+          } else {
+            cur.soal = text;
+          }
+          return;
+        }
+
+        // Baris lanjutan dalam soal
+        if (!cur) {
+          cur = createEmptyQuestion();
+          hasSeenOption = false;
+        }
+        if (qStartMatch && !hasSeenOption && currentMode === "latin") {
+          // Kemungkinan daftar pernyataan bernomor (1. 2. 3.) di dalam soal!
+          cur.listText = cur.listText ? cur.listText + "\n" + qStartMatch[2].trim() : qStartMatch[2].trim();
+          cur.showList = true;
+        } else if (currentMode === "tahfidz") {
+          cur.baitArab = cur.baitArab ? cur.baitArab + "\n" + line : line;
+        } else if (cur.showList || cur.showBait) {
+          cur.soalLanjutan = cur.soalLanjutan ? cur.soalLanjutan + "\n" + line : line;
+          cur.showLanjutan = true;
+        } else {
+          cur.soal = cur.soal ? cur.soal + "\n" + line : line;
+        }
+      });
+
+      pushCur();
+    }
+
+    if (!parsed.length) {
+      alert("Tidak ada soal yang berhasil dibaca. Pastikan format sesuai contoh.");
+      return;
+    }
+
+    const replaceAll = document.getElementById("kg-bulk-replace").checked;
+    if (replaceAll) {
+      questions = parsed;
+    } else {
+      questions = questions.concat(parsed);
+    }
+
+    renderQuestions();
+    kgSaveDraft();
+    kgCloseModal("kg-bulk-modal");
+    document.getElementById("kg-bulk-input").value = "";
+    kgToast("✅ Berhasil memproses " + parsed.length + " soal!");
+  };
+
+  // === IMPORT KODE HTML LAMA ===
+  window.kgOpenImportHtmlModal = function () {
+    document.getElementById("kg-import-html-modal").classList.add("open");
+  };
+
+  window.kgProcessImportHtml = function () {
+    const raw = document.getElementById("kg-import-html-input").value.trim();
+    if (!raw) {
+      alert("Tempel dulu kode HTML soal lama Anda.");
+      return;
+    }
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(raw, "text/html");
+
+    // Ekstrak konfigurasi script
+    const mUser = raw.match(/const\s+userBenar\s*=\s*["']([^"']+)["']/);
+    const mPass = raw.match(/const\s+passBenar\s*=\s*["']([^"']+)["']/);
+    const mUrl = raw.match(/const\s+urlScript\s*=\s*[\r\n\s]*["']([^"']+)["']/);
+    const mMaks = raw.match(/const\s+maksPelanggaran\s*=\s*(\d+)/);
+
+    if (mUser) document.getElementById("cfg-user").value = mUser[1];
+    if (mPass) document.getElementById("cfg-pass").value = mPass[1];
+    if (mUrl) document.getElementById("cfg-url-script").value = mUrl[1];
+    if (mMaks) document.getElementById("cfg-maks-pelanggaran").value = mMaks[1];
+
+    // Ekstrak kunciJawaban
+    const kunciMap = {};
+    const kunciRegex = /soal(\d+)\s*:\s*["']([A-D])["']/gi;
+    let km;
+    while ((km = kunciRegex.exec(raw)) !== null) {
+      kunciMap[Number(km[1])] = km[2].toUpperCase();
+    }
+
+    // Ekstrak metadata tampilan
+    const loginTitleEl = doc.querySelector(".login-title");
+    if (loginTitleEl) document.getElementById("cfg-login-title").value = loginTitleEl.textContent.trim();
+
+    const loginSubEl = doc.querySelector(".login-box p b");
+    if (loginSubEl) document.getElementById("cfg-login-sub").value = loginSubEl.textContent.trim();
+
+    const heroDescEl = doc.querySelector(".headline-desc");
+    if (heroDescEl) {
+      const txt = heroDescEl.textContent.trim();
+      const kMatch = txt.match(/Kelas\s+(\S+)\s*(.*)/i);
+      if (kMatch) {
+        document.getElementById("cfg-kelas").value = kMatch[1];
+        if (kMatch[2]) document.getElementById("cfg-ta").value = kMatch[2].trim();
+      }
+    }
+
+    const secTitleEl = doc.querySelector(".section-title h2");
+    if (secTitleEl) {
+      const parts = secTitleEl.innerHTML.split(/<br\s*\/?>/i);
+      if (parts[0]) document.getElementById("cfg-section-title").value = parts[0].replace(/<[^>]+>/g, "").trim();
+    }
+
+    // Ekstrak slide soal
+    const slideEls = Array.from(doc.querySelectorAll('.slide-soal')).filter(function (el) {
+      return /^slide\d+$/.test(el.id) && el.id !== "slide0";
+    });
+
+    if (!slideEls.length) {
+      alert("Tidak ditemukan elemen soal (#slide1, #slide2, ...) pada kode HTML tersebut.");
+      return;
+    }
+
+    // Deteksi mode Tahfidz vs Latin
+    const isTahfidzDetected = !!doc.querySelector('#slide1 .pilihan-jawaban.arab') && !doc.querySelector('#slide1 .soal-text');
+    const importedQuestions = [];
+
+    slideEls.forEach(function (slideEl, idx) {
+      const num = parseInt(slideEl.id.replace("slide", ""), 10) || (idx + 1);
+      const q = createEmptyQuestion();
+      q.kunci = kunciMap[num] || "A";
+
+      if (isTahfidzDetected) {
+        const headP = slideEl.querySelector(".kotak-soal > p");
+        if (headP) {
+          const hp = headP.innerHTML.split(/<br\s*\/?>/i);
+          if (hp[1]) q.instruksi = hp[1].replace(/<[^>]+>/g, "").trim();
+        }
+        const arabP = slideEl.querySelector("p.arab");
+        if (arabP) q.baitArab = arabP.textContent.trim();
+      } else {
+        const soalPs = slideEl.querySelectorAll("p.soal-text");
+        if (soalPs[0]) {
+          q.soal = soalPs[0].innerHTML.replace(/^<b>|<\/b>$/gi, "").replace(/<br\s*\/?>/gi, "\n").trim();
+        }
+        if (soalPs[1]) {
+          q.soalLanjutan = soalPs[1].innerHTML.replace(/^<b>|<\/b>$/gi, "").replace(/<br\s*\/?>/gi, "\n").trim();
+          q.showLanjutan = true;
+        }
+        const olEl = slideEl.querySelector("ol");
+        if (olEl) {
+          const lis = Array.from(olEl.querySelectorAll("li")).map(function (li) { return li.textContent.trim(); });
+          q.listText = lis.join("\n");
+          q.showList = true;
+        }
+        const baitEl = slideEl.querySelector(".bait-arab");
+        if (baitEl) {
+          q.baitArab = baitEl.innerHTML.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").trim();
+          q.showBait = true;
+        }
+      }
+
+      const labels = slideEl.querySelectorAll("label.pilihan-jawaban");
+      labels.forEach(function (lb) {
+        const radio = lb.querySelector('input[type="radio"]');
+        if (!radio) return;
+        const val = radio.value.toUpperCase();
+        if (!isTahfidzDetected && lb.classList.contains("arab")) {
+          q.opsiArab = true;
+        }
+        const clone = lb.cloneNode(true);
+        const inp = clone.querySelector("input");
+        if (inp) inp.remove();
+        q["opsi" + val] = clone.innerHTML.replace(/<br\s*\/?>/gi, "\n").trim();
+      });
+
+      importedQuestions.push(q);
+    });
+
+    questions = importedQuestions;
+    window.kgSetMode(isTahfidzDetected ? "tahfidz" : "latin", true);
+    renderPresetDropdown();
+    kgCloseModal("kg-import-html-modal");
+    document.getElementById("kg-import-html-input").value = "";
+    kgToast("📥 Berhasil memuat " + questions.length + " soal dari HTML lama!");
+  };
+
+  // === BACKUP / RESTORE JSON & DRAFT LOCALSTORAGE ===
+  function kgSaveDraft() {
+    try {
+      const payload = {
+        config: getConfig(),
+        questions: questions
+      };
+      localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+  window.kgSaveDraft = kgSaveDraft;
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (data.config) applyConfigObject(data.config);
+      if (Array.isArray(data.questions) && data.questions.length) {
+        questions = data.questions;
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function applyConfigObject(c) {
+    if (c.kelas !== undefined) document.getElementById("cfg-kelas").value = c.kelas;
+    if (c.materi !== undefined) document.getElementById("cfg-materi").value = c.materi;
+    if (c.materiKet !== undefined) document.getElementById("cfg-materi-ket").value = c.materiKet;
+    if (c.ta !== undefined) document.getElementById("cfg-ta").value = c.ta;
+    if (c.user !== undefined) document.getElementById("cfg-user").value = c.user;
+    if (c.pass !== undefined) document.getElementById("cfg-pass").value = c.pass;
+    if (c.maksPelanggaran !== undefined) document.getElementById("cfg-maks-pelanggaran").value = c.maksPelanggaran;
+    if (c.urlScript !== undefined) document.getElementById("cfg-url-script").value = c.urlScript;
+    if (c.loginTitle !== undefined) document.getElementById("cfg-login-title").value = c.loginTitle;
+    if (c.loginSub !== undefined) document.getElementById("cfg-login-sub").value = c.loginSub;
+    if (c.sectionTitle !== undefined) document.getElementById("cfg-section-title").value = c.sectionTitle;
+    if (c.jenisUjian !== undefined) document.getElementById("cfg-jenis-ujian").value = c.jenisUjian;
+    if (c.pelajaran !== undefined) document.getElementById("cfg-pelajaran").value = c.pelajaran;
+    if (c.heroTitle !== undefined) document.getElementById("cfg-hero-title").value = c.heroTitle;
+    if (c.tahfidzInst !== undefined) document.getElementById("cfg-tahfidz-inst").value = c.tahfidzInst;
+    if (c.phSekolah !== undefined) document.getElementById("cfg-ph-sekolah").value = c.phSekolah;
+    if (c.phKec !== undefined) document.getElementById("cfg-ph-kec").value = c.phKec;
+    if (c.phKab !== undefined) document.getElementById("cfg-ph-kab").value = c.phKab;
+    if (c.phKelas !== undefined) document.getElementById("cfg-ph-kelas").value = c.phKelas;
+    if (c.imgLogin !== undefined) document.getElementById("cfg-img-login").value = c.imgLogin;
+    if (c.imgHero !== undefined) document.getElementById("cfg-img-hero").value = c.imgHero;
+    if (c.mode) {
+      currentMode = c.mode;
+      document.getElementById("kg-mode-latin").classList.toggle("active", c.mode === "latin");
+      document.getElementById("kg-mode-tahfidz").classList.toggle("active", c.mode === "tahfidz");
+    }
+  }
+
+  window.kgExportJson = function () {
+    const cfg = getConfig();
+    const payload = { config: cfg, questions: questions };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "backup-soal-kelas-" + cfg.kelas + "-" + cfg.materi.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    kgToast("💾 File backup JSON berhasil diunduh.");
+  };
+
+  window.kgImportJson = function (input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (data.config) applyConfigObject(data.config);
+        if (Array.isArray(data.questions) && data.questions.length) {
+          questions = data.questions;
+        }
+        renderPresetDropdown();
+        renderQuestions();
+        kgSaveDraft();
+        kgToast("📂 Backup JSON berhasil dimuat (" + questions.length + " soal)!");
+      } catch (err) {
+        alert("File JSON tidak valid.");
+      }
+      input.value = "";
+    };
+    reader.readAsText(file);
+  };
+
+  window.kgResetAll = function () {
+    if (!confirm("Hapus semua soal yang sedang dikerjakan dan mulai dari awal?")) return;
+    localStorage.removeItem(STORAGE_DRAFT_KEY);
+    questions = [createEmptyQuestion()];
+    document.getElementById("kg-output-code").value = "";
+    document.getElementById("kg-validation-msg").style.display = "none";
+    renderQuestions();
+    kgToast("🔄 Form berhasil direset.");
+  };
+
+  window.kgCloseModal = function (id) {
+    document.getElementById(id).classList.remove("open");
+  };
+
+  // Tutup modal jika klik area gelap di luar kotak
+  ["kg-bulk-modal", "kg-import-html-modal", "kg-preview-modal"].forEach(function (id) {
+    document.getElementById(id).addEventListener("click", function (e) {
+      if (e.target === this) window.kgCloseModal(id);
+    });
+  });
+
+  // === INISIALISASI AWAL ===
+  if (!loadDraft()) {
+    document.getElementById("cfg-url-script").value = DEFAULT_PRESETS[0].url;
+    questions = [createEmptyQuestion()];
+  }
+  renderPresetDropdown();
+  renderQuestions();
+})();
+</script>

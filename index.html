@@ -584,8 +584,8 @@
       <!-- HEADER -->
       <div class="kg-header">
         <div>
-          <h1>🛠️ Generator Soal Ujian Online KDK</h1>
-          <p>Isi / copy-paste soal &amp; pilihan A–D → klik Export → langsung jadi kode HTML siap tempel di <b>diniyah.my.id</b></p>
+          <h1>🛠️ Generator Soal Ujian Online</h1>
+          <p>APlikasi pembuat soal online berbasis (Kode HTML) untuk memudahkan guru dalam proses pembelajaran.</p>
         </div>
         <div class="kg-header-actions">
           <button type="button" class="kg-btn kg-btn-white" onclick="kgOpenBulkModal()">📋 Paste Banyak Soal</button>
@@ -601,7 +601,7 @@
       <!-- BAGIAN 1: PENGATURAN UJIAN -->
       <div class="kg-card">
         <div class="kg-card-head">
-          <h2 class="kg-card-title">1. Pengaturan Ujian &amp; Spreadsheet</h2>
+          <h2 class="kg-card-title">1. Pengaturan Ujian &amp; Database (Google Spreadsheet)</h2>
           <button type="button" class="kg-btn kg-btn-outline kg-btn-sm" onclick="kgResetAll()">🔄 Reset Semua</button>
         </div>
 
@@ -609,10 +609,10 @@
         <div class="kg-mode-bar">
           <button type="button" id="kg-mode-latin" class="kg-mode-btn active" onclick="kgSetMode('latin')">
             <strong>📝 Mode Latin / Campuran Bait Arab</strong>
-            <span>Cocok untuk Fiqih, Aqidatul Awam, Sirah, Akhlak (mendukung list nomor &amp; kotak bait Arab)</span>
+            <span>Cocok soal-soal keagamaan dengan teks soal campuran arab dan latin (mendukung list nomor &amp; kotak bait Arab)</span>
           </button>
           <button type="button" id="kg-mode-tahfidz" class="kg-mode-btn" onclick="kgSetMode('tahfidz')">
-            <strong>📖 Mode Tahfidz / Full Arab (RTL)</strong>
+            <strong>📖 Mode Full Arabic (RTL)</strong>
             <span>Cocok untuk Sambung Ayat Al-Qur'an, Hadits, atau Nadzam dengan opsi jawaban Arab</span>
           </button>
         </div>
@@ -635,11 +635,11 @@
         <div class="kg-grid-3" style="margin-bottom: 14px;">
           <div class="kg-field">
             <label>Username Login Siswa</label>
-            <input type="text" id="cfg-user" value="kdk8" oninput="kgSaveDraft()" />
+            <input type="text" id="cfg-user" value="Contoh: kdk8" oninput="kgSaveDraft()" />
           </div>
           <div class="kg-field">
             <label>Password Login Siswa</label>
-            <input type="text" id="cfg-pass" value="1984" oninput="kgSaveDraft()" />
+            <input type="text" id="cfg-pass" value="Contoh: 1984" oninput="kgSaveDraft()" />
           </div>
           <div class="kg-field">
             <label>Batas Pelanggaran Pindah App</label>
